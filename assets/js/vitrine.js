@@ -38,24 +38,24 @@
 
   var POSTS_EXEMPLO = [
     {
-      id: "exemplo-colecao", exemplo: true, quando: "Exemplo ilustrativo",
-      legenda: "Chegou novidade na arara. Passa aqui na loja pra conferir de perto — Av. Padre Rolim, 92.",
-      arte: function () { return arteExemplo(["polo-marinho", "camisa-social-branca", "blazer-preto"]); }
+      id: "oficial-richards", quando: "Post oficial · 9 de dezembro",
+      legenda: "// RICHARDS — polo da coleção de fim de ano em 4 cores, marca exclusiva aqui na loja.",
+      arte: function () { return arteExemplo(["polo-richards", "camisa-oxford-reserva", "look-ck-completo"]); }
     },
     {
-      id: "exemplo-fim-de-ano", exemplo: true, quando: "Exemplo ilustrativo",
-      legenda: "Seu fim de ano merece um novo estilo. Monta seu kit aqui na página e prova sem sair de casa.",
-      arte: function () { return arteExemplo(["conjunto-ogochi"]); }
+      id: "oficial-fim-de-ano", quando: "Post oficial · 8 de dezembro",
+      legenda: "Seu fim de ano merece um novo estilo: novidades com elegância e autenticidade na arara.",
+      arte: function () { return arteExemplo(["looks-oficina-ogochi"]); }
     },
     {
-      id: "exemplo-marcas", exemplo: true, quando: "Exemplo ilustrativo",
-      legenda: "Calvin Klein, Tommy Hilfiger, Oficina, Reserva e Richards: as marcas que você já conhece, num endereço só.",
-      arte: function () { return arteExemplo(["camiseta-preta", "calca-jeans-azul"]); }
+      id: "oficial-bones", quando: "Post oficial · 11 de dezembro",
+      legenda: "Bonés Calvin Klein e Ogochi: o acessório pra completar o visual e acertar no presente.",
+      arte: function () { return arteExemplo(["camiseta-basica-ck", "jeans-social-ck"]); }
     },
     {
-      id: "exemplo-provador", exemplo: true, quando: "Exemplo ilustrativo",
-      legenda: "Novidade chegando: monte o kit, envie sua foto e veja como fica em você, direto daqui.",
-      arte: function () { return arteExemplo(["camisa-linho-areia", "bermuda-sarja"]); }
+      id: "oficial-chinelos", quando: "Post oficial · 10 de dezembro",
+      legenda: "Chinelos Calvin Klein e Ogochi na loja, numerações do 37/38 ao 43/44.",
+      arte: function () { return arteExemplo(["camisa-manga-curta-ck", "bermuda-fim-de-ano"]); }
     }
   ];
 
@@ -97,7 +97,7 @@
       ? '<img class="post-foto" src="' + escapar(post.foto) + '" alt="Foto postada pela loja">'
       : (post.arte
           ? post.arte()
-          : arteExemplo(["camisa-social-branca", "calca-chino-areia"]));
+          : arteExemplo(["camisa-oxford-reserva", "calca-ck-reta"]));
     var comentarios = inter.comentarios.map(function (c) {
       return '<li><strong>visitante</strong> ' + escapar(c) + "</li>";
     }).join("");

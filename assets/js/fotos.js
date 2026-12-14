@@ -47,7 +47,7 @@
 
   /* Foto ilustrativa de uma peça da coleção. */
   window.DHOMEM.fotoProduto = function (produto, classe) {
-    var src = produto && FOTOS[produto.id];
+    var src = produto && FOTOS[produto.fotoId || produto.id];
     if (!src) return "";
     return '<img class="' + (classe || "produto-foto") + '" src="' + src +
       '" alt="Foto ilustrativa: ' + produto.nome + '" loading="lazy">';

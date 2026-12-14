@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#e5484d",
   "novidades": [
     {
+      "id": "vitrine-oficial-instagram",
+      "data": "14/12/2026",
+      "titulo": "Vitrine oficial do Instagram na página",
+      "texto": "Trouxe os posts reais e recentes do @dhomemcz pra dentro da página: coleção de fim de ano Richards, bonés, chinelos, Oxford Reserva e mocassim Donovan, incorporados direto do Instagram oficial. A coleção também passou a mostrar essas peças reais, cada uma com botão pra ver a foto oficial no post.",
+      "comoUsar": "abra a seção Vitrine oficial na página e confira; postou no Instagram, a gente atualiza a vitrine daqui."
+    },
+    {
       "id": "adm-direto",
       "data": "13/12/2026",
       "titulo": "Entrou uma vez, não pede senha de novo",

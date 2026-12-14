@@ -15,18 +15,21 @@
   window.DHOMEM = window.DHOMEM || {};
 
   var MARCAS = ["Calvin Klein", "Tommy Hilfiger", "Oficina", "Reserva", "Richards", "Ogochi"];
-  var CATEGORIAS = ["Camisas", "Polos & camisetas", "Calças & bermudas", "Alfaiataria"];
+  var CATEGORIAS = ["Camisas", "Polos & camisetas", "Calças & bermudas", "Alfaiataria", "Calçados & acessórios"];
 
   var PRODUTOS = [
-    { id: "camisa-social-branca", nome: "Camisa social manga longa", marca: "Calvin Klein", categoria: "Camisas", cor: "Branco", descricao: "A clássica que resolve o fim de ano: social, limpa e fácil de combinar." },
-    { id: "camisa-linho-areia", nome: "Camisa areia manga longa", marca: "Oficina", categoria: "Camisas", cor: "Areia", descricao: "Leve pro calor de Cajazeiras, com caimento arrumado sem esforço." },
-    { id: "polo-marinho", nome: "Polo piquet premium", marca: "Tommy Hilfiger", categoria: "Polos & camisetas", cor: "Azul-marinho", descricao: "A polo que vai do trabalho pro jantar sem trocar de roupa." },
-    { id: "camiseta-preta", nome: "Camiseta premium gola careca", marca: "Reserva", categoria: "Polos & camisetas", cor: "Preto", descricao: "Básica do jeito certo: tecido encorpado e gola que não deforma." },
-    { id: "calca-chino-areia", nome: "Calça chino slim", marca: "Oficina", categoria: "Calças & bermudas", cor: "Areia", descricao: "Combina com camisa, polo e camiseta. A peça curinga do kit." },
-    { id: "calca-jeans-azul", nome: "Calça jeans reta", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Jeans azul", descricao: "Jeans de verdade, sem exagero: veste bem hoje e daqui a anos." },
-    { id: "bermuda-sarja", nome: "Bermuda de sarja", marca: "Richards", categoria: "Calças & bermudas", cor: "Bege", descricao: "Pra o fim de semana arrumado, com o acabamento que você já conhece." },
-    { id: "blazer-preto", nome: "Blazer slim", marca: "Richards", categoria: "Alfaiataria", cor: "Preto", descricao: "Vestiu, mudou o nível do look. Pro evento, pra foto e pra vida." },
-    { id: "conjunto-ogochi", nome: "Conjunto de alfaiataria", marca: "Ogochi", categoria: "Alfaiataria", cor: "Marinho", descricao: "O kit pronto pra quem quer sair resolvido: paletó e calça combinando." }
+    { id: "polo-richards", fotoId: "polo-marinho", nome: "Polo Richards com friso único", marca: "Richards", categoria: "Polos & camisetas", cor: "Amarelo claro, azul-marinho, branco pérola e bege claro", descricao: "Da coleção de fim de ano do seu Instagram, disponível em 4 cores.", post: "https://www.instagram.com/p/Dgug28HpUom/" },
+    { id: "camisa-oxford-reserva", fotoId: "camisa-social-branca", nome: "Camisa manga longa Oxford", marca: "Reserva", categoria: "Camisas", cor: "Consultar cores na loja", descricao: "A Oxford Reserva que você apresentou no Instagram pra elevar o estilo.", post: "https://www.instagram.com/p/Dfm8bFLIBqY/" },
+    { id: "camisa-manga-curta-ck", fotoId: "camisa-linho-areia", nome: "Camisa manga curta", marca: "Calvin Klein", categoria: "Camisas", cor: "Consultar cores na loja", descricao: "Camisas manga curta Calvin Klein e Ogochi, direto da sua arara.", post: "https://www.instagram.com/p/DexCeL5IOdr/" },
+    { id: "camiseta-basica-ck", fotoId: "camiseta-preta", nome: "Camisa básica premium", marca: "Calvin Klein", categoria: "Polos & camisetas", cor: "Consultar cores na loja", descricao: "Básica premium Calvin Klein, exclusividade que você já anuncia.", post: "https://www.instagram.com/p/DcTSmdSEaAy/" },
+    { id: "calca-ck-reta", fotoId: "calca-chino-areia", nome: "Calça Calvin Klein modelagem reta", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Consultar cores na loja", descricao: "Cintura média e caimento reto, como você mostrou no post oficial.", post: "https://www.instagram.com/p/Ddjse8cFHeP/" },
+    { id: "jeans-social-ck", fotoId: "calca-jeans-azul", nome: "Calça jeans e social", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Consultar cores na loja", descricao: "Jeans e social Calvin Klein pra montar o look completo.", post: "https://www.instagram.com/p/DdXAft3lJQQ/" },
+    { id: "look-ck-completo", fotoId: "blazer-preto", nome: "Look Calvin Klein completo", marca: "Calvin Klein", categoria: "Alfaiataria", cor: "Camisa, calça e tênis", descricao: "A combinação que você publicou: elegância e sofisticação num look só.", post: "https://www.instagram.com/p/DfCad2PEWV_/" },
+    { id: "looks-oficina-ogochi", fotoId: "conjunto-ogochi", nome: "Proposta de look completo", marca: "Oficina", categoria: "Alfaiataria", cor: "Consultar na loja", descricao: "Calvin Klein, Oficina e Ogochi nas propostas que você já apresenta.", post: "https://www.instagram.com/p/DdGzHgkkfum/" },
+    { id: "bermuda-fim-de-ano", fotoId: "conjunto-ogochi", nome: "Novidades de fim de ano", marca: "Richards", categoria: "Calças & bermudas", cor: "Consultar na loja", descricao: "As novidades de fim de ano que unem elegância e autenticidade.", post: "https://www.instagram.com/p/Dgsix78JTaU/" },
+    { id: "bone-ck-ogochi", semFoto: true, nome: "Boné Calvin Klein e Ogochi", marca: "Ogochi", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O acessório pra completar o visual e surpreender no presente.", tamanhos: ["Único"], post: "https://www.instagram.com/p/DgzsEa8JXgm/" },
+    { id: "chinelo-ck-ogochi", semFoto: true, nome: "Chinelo Calvin Klein e Ogochi", marca: "Calvin Klein", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "Numerações do 37/38 ao 43/44, como está no post oficial.", tamanhos: ["37/38", "39/40", "41/42", "43/44"], post: "https://www.instagram.com/p/DgxHPgiJUu1/" },
+    { id: "mocassim-donovan", semFoto: true, nome: "Mocassim Donovan em couro camurça", marca: "Richards", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O Donovan em couro camurça que você apresentou na vitrine oficial.", tamanhos: ["Consultar numeração"], post: "https://www.instagram.com/p/DfhdBSYoH3p/" }
   ];
 
   window.DHOMEM.produtos = PRODUTOS;
@@ -66,7 +69,7 @@
       var qtd = PRODUTOS.filter(function (p) { return p.marca === marca; }).length;
       return '<button class="marca-cartao" type="button" data-marca="' + marca + '">' +
         '<span class="marca-nome">' + marca + "</span>" +
-        '<span class="marca-nota">' + (qtd ? qtd + (qtd === 1 ? " peça de exemplo" : " peças de exemplo") : "na sua arara") + " · ver na coleção</span>" +
+        '<span class="marca-nota">' + (qtd ? qtd + (qtd === 1 ? " peça da vitrine" : " peças da vitrine") : "na sua arara") + " · ver na coleção</span>" +
         "</button>";
     }).join("");
   }
@@ -99,22 +102,27 @@
   }
 
   function cartaoProduto(p) {
-    var tamanhos = ["P", "M", "G", "GG"].map(function (t) {
-      return '<button type="button" class="tamanho' + (t === "M" ? " tamanho-ativo" : "") + '" data-tamanho="' + t + '" aria-pressed="' + (t === "M") + '">' + t + "</button>";
+    var opcoes = p.tamanhos || ["P", "M", "G", "GG"];
+    var padrao = opcoes.indexOf("M") >= 0 ? "M" : opcoes[0];
+    var tamanhos = opcoes.map(function (t) {
+      return '<button type="button" class="tamanho' + (t === padrao ? " tamanho-ativo" : "") + '" data-tamanho="' + t + '" aria-pressed="' + (t === padrao) + '">' + t + "</button>";
     }).join("");
     return '<article class="produto" data-id="' + p.id + '">' +
       '<div class="produto-palco">' +
-        '<span class="selo-exemplo">Exemplo ilustrativo</span>' +
-        window.DHOMEM.fotoProduto(p, "produto-foto") +
+        '<span class="selo-exemplo">Peça real do Instagram</span>' +
+        (p.semFoto
+          ? '<div class="produto-tipografico"><span>// ' + p.marca + '</span><strong>' + p.nome + '</strong><small>Foto oficial no post do @dhomemcz</small></div>'
+          : window.DHOMEM.fotoProduto(p, "produto-foto")) +
       "</div>" +
       '<div class="produto-info">' +
         '<p class="produto-marca">' + p.marca + " · " + p.categoria + "</p>" +
         "<h3>" + p.nome + "</h3>" +
-        '<p class="produto-cor">Cor de exemplo: ' + p.cor + "</p>" +
+        '<p class="produto-cor">' + p.cor + "</p>" +
         '<p class="produto-desc">' + p.descricao + "</p>" +
         '<p class="produto-preco">Consultar no WhatsApp</p>' +
         '<div class="produto-tamanhos" role="group" aria-label="Tamanho de ' + p.nome + '">' + tamanhos + "</div>" +
-        '<button class="btn btn-dourado produto-adicionar" type="button" data-adicionar="' + p.id + '">Adicionar ao kit</button>' +
+        '<div class="produto-acoes"><a class="btn btn-vidro produto-oficial" href="' + p.post + '" target="_blank" rel="noopener">Ver foto oficial</a>' +
+        '<button class="btn btn-dourado produto-adicionar" type="button" data-adicionar="' + p.id + '">Adicionar ao kit</button></div>' +
       "</div></article>";
   }
 
@@ -127,7 +135,7 @@
     grade.innerHTML = lista.map(cartaoProduto).join("");
     vazia.hidden = lista.length > 0;
     contagem.textContent = lista.length
-      ? "Mostrando " + lista.length + (lista.length === 1 ? " peça de exemplo" : " peças de exemplo") +
+      ? "Mostrando " + lista.length + (lista.length === 1 ? " peça da vitrine" : " peças da vitrine") +
         (filtroMarca !== "Todas" ? " da " + filtroMarca : "") +
         (filtroCategoria !== "Todas" ? " em " + filtroCategoria : "") + "."
       : "";
