@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>D'HOMEM — Moda masculina em Cajazeiras-PB</title>
+  <meta name="description" content="D'HOMEM, moda masculina com marcas exclusivas na Av. Padre Rolim, 92, Cajazeiras-PB. Passeie pela loja, monte seu kit e prove com o provador virtual.">
+  <!-- Protótipo montado pelo Alisson pra apresentar pessoalmente.
+       As peças exibidas são exemplos ilustrativos; as fotos reais da
+       loja entram no lugar delas na versão final. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23faf7f1'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%2314213d' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Faixa de apresentação: sou eu falando com você -->
+  <div class="faixa-exemplo">Montei esse protótipo pra você ver a D'HOMEM na internet — passeia pela loja e me diz o que achou · Alisson</div>
+
+  <!-- ===== Topo da loja ===== -->
+  <header class="topo" id="topo">
+    <div class="container topo-in">
+      <a class="marca" href="#inicio" aria-label="D'HOMEM, início">
+        <span class="marca-simbolo" aria-hidden="true">D</span>
+        <span class="marca-texto">D'HOMEM<small>MODA MASCULINA · CAJAZEIRAS-PB</small></span>
+      </a>
+      <nav class="menu" aria-label="Seções da loja">
+        <a href="#passeio">A loja</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#provador">Provador</a>
+        <a href="#vitrine">Novidades</a>
+        <a href="#visite">Visite</a>
+      </nav>
+      <div class="topo-acoes">
+        <button class="btn-carrinho" id="abrirCarrinho" type="button" aria-label="Abrir meu kit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="btn-carrinho-rotulo">Meu kit</span>
+          <span class="carrinho-contagem" id="carrinhoContagem" hidden>0</span>
+        </button>
+        <a class="btn btn-dourado btn-pequeno" href="https://wa.me/5583991570851?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20D%27HOMEM%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ===== Entrada da loja: a vitrine ===== -->
+    <section class="hero">
+      <div class="hero-cena" aria-hidden="true">
+        <div class="hero-feixe hero-feixe-1"></div>
+        <div class="hero-feixe hero-feixe-2"></div>
+        <div class="hero-feixe hero-feixe-3"></div>
+        <svg class="hero-loja" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <defs>
+            <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6f0e2"/><stop offset="1" stop-color="#ece2cd"/>
+            </linearGradient>
+            <linearGradient id="piso" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e7dcc4"/><stop offset="1" stop-color="#d9cbae"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="430" fill="url(#parede)"/>
+          <rect y="430" width="1200" height="130" fill="url(#piso)"/>
+          <!-- arcos da vitrine -->
+          <g fill="none" stroke="#b08d4f" stroke-opacity=".55" stroke-width="2">
+            <path d="M90 430V210a110 110 0 0 1 220 0v220"/>
+            <path d="M490 430V170a110 110 0 0 1 220 0v260"/>
+            <path d="M890 430V210a110 110 0 0 1 220 0v220"/>
+          </g>
+          <g fill="#fbf8f1" stroke="#b08d4f" stroke-opacity=".3">
+            <path d="M112 430V214a88 88 0 0 1 176 0v216Z"/>
+            <path d="M512 430V174a88 88 0 0 1 176 0v256Z"/>
+            <path d="M912 430V214a88 88 0 0 1 176 0v216Z"/>
+          </g>
+          <!-- araras com peças penduradas -->
+          <g stroke="#b08d4f" stroke-width="2.5" stroke-linecap="round">
+            <line x1="128" y1="238" x2="272" y2="238"/>
+            <line x1="928" y1="238" x2="1072" y2="238"/>
+          </g>
+          <g class="hero-pecas">
+            <path d="M150 238l14-10 14 10 8 58-14 4v74h-16v-74l-14-4Z" fill="#22365e"/>
+            <path d="M196 238l14-10 14 10 8 58-14 4v74h-16v-74l-14-4Z" fill="#f1ead9"/>
+            <path d="M242 238l12-9 12 9 6 52-12 3v66h-12v-66l-12-3Z" fill="#23232a"/>
+            <path d="M950 238l14-10 14 10 8 58-14 4v74h-16v-74l-14-4Z" fill="#23232a"/>
+            <path d="M996 238l14-10 14 10 8 58-14 4v74h-16v-74l-14-4Z" fill="#6e2a33"/>
+            <path d="M1042 238l12-9 12 9 6 52-12 3v66h-12v-66l-12-3Z" fill="#33507f"/>
+          </g>
+          <!-- manequim central -->
+          <g>
+            <ellipse cx="600" cy="452" rx="86" ry="12" fill="#b08d4f" opacity=".25"/>
+            <circle cx="600" cy="196" r="17" fill="#c8a97e"/>
+            <path d="M600 214c-34 0-52 16-56 44l-7 66 22 5 6-52v78h70v-78l6 52 22-5-7-66c-4-28-22-44-56-44Z" fill="#22365e" stroke="#b08d4f" stroke-opacity=".4"/>
+            <path d="M586 220h28l-14 44Z" fill="#f1ead9"/>
+            <path d="M572 355h56l6 78h-24l-10-58-10 58h-24Z" fill="#2a2a30" stroke="#b08d4f" stroke-opacity=".3"/>
+          </g>
+          <!-- linhas do piso em perspectiva -->
+          <g stroke="#b08d4f" stroke-opacity=".3" stroke-width="1.2">
+            <line x1="600" y1="430" x2="-80" y2="560"/><line x1="600" y1="430" x2="240" y2="560"/>
+            <line x1="600" y1="430" x2="600" y2="560"/><line x1="600" y1="430" x2="960" y2="560"/>
+            <line x1="600" y1="430" x2="1280" y2="560"/>
+            <line x1="0" y1="466" x2="1200" y2="466"/><line x1="0" y1="508" x2="1200" y2="508"/>
+          </g>
+        </svg>
+        <div class="hero-veu"></div>
+      </div>
+
+      <div class="container hero-conteudo">
+        <p class="hero-local">AV. PADRE ROLIM, 92 · CAJAZEIRAS-PB</p>
+        <h1>Seu fim de ano merece um <em>novo estilo</em>.</h1>
+        <p class="hero-sub">Montei essa entrada como a vitrine da sua loja: o cliente entra, passeia pelas araras, monta o kit dele e prova sem sair de casa. Aqui dentro, quem manda é a sua coleção.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-dourado btn-grande" href="#colecao">Entrar na coleção</a>
+          <a class="btn btn-vidro btn-grande" href="#provador">Conhecer o provador</a>
+        </div>
+        <p class="hero-nota">Marcas exclusivas · atendimento direto no WhatsApp da loja</p>
+      </div>
+    </section>
+
+    <!-- Letreiro das marcas -->
+    <div class="letreiro" aria-hidden="true">
+      <div class="letreiro-trilho">
+        <span>Calvin Klein</span><i>⚜</i><span>Tommy Hilfiger</span><i>⚜</i><span>Oficina</span><i>⚜</i><span>Reserva</span><i>⚜</i><span>Richards</span><i>⚜</i><span>Ogochi</span><i>⚜</i>
+        <span>Calvin Klein</span><i>⚜</i><span>Tommy Hilfiger</span><i>⚜</i><span>Oficina</span><i>⚜</i><span>Reserva</span><i>⚜</i><span>Richards</span><i>⚜</i><span>Ogochi</span><i>⚜</i>
+      </div>
+    </div>
+
+    <!-- ===== Passeio pela loja ===== -->
+    <section class="secao" id="passeio">
+      <div class="container">
+        <p class="secao-kicker">Passeie pela loja</p>
+        <h2>Não é só uma grade de produtos.<br>É a sua loja, aberta na tela.</h2>
+        <p class="secao-intro">Arraste pro lado e passeia comigo: cada ambiente aqui vira uma foto real da sua loja na versão final — a vitrine, as araras, o provador e o balcão.</p>
+      </div>
+      <div class="passeio-trilho" id="passeioTrilho" tabindex="0" aria-label="Ambientes da loja, arraste para o lado">
+        <article class="ambiente ambiente-vitrine">
+          <span class="ambiente-numero">01</span>
+          <div class="ambiente-arte" data-arte="vitrine" aria-hidden="true"></div>
+          <h3>A vitrine</h3>
+          <p>Aqui você coloca a foto da sua vitrine da semana. É a primeira coisa que o cliente vê — igual passar na porta da loja.</p>
+        </article>
+        <article class="ambiente ambiente-araras">
+          <span class="ambiente-numero">02</span>
+          <div class="ambiente-arte" data-arte="araras" aria-hidden="true"></div>
+          <h3>As araras</h3>
+          <p>Aqui você mostra as araras por marca e por categoria. O cliente passeia, escolhe a peça e já monta o kit dele.</p>
+        </article>
+        <article class="ambiente ambiente-provador">
+          <span class="ambiente-numero">03</span>
+          <div class="ambiente-arte" data-arte="provador" aria-hidden="true"></div>
+          <h3>O provador</h3>
+          <p>Ele monta o kit, manda uma foto de corpo inteiro e vê como fica — sem sair de casa. Testa ali embaixo, já funciona como demonstração.</p>
+        </article>
+        <article class="ambiente ambiente-balcao">
+          <span class="ambiente-numero">04</span>
+          <div class="ambiente-arte" data-arte="balcao" aria-hidden="true"></div>
+          <h3>O balcão</h3>
+          <p>No fim do passeio, o pedido cai direto no WhatsApp da loja, com as peças e os tamanhos já escritos. Você só atende.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Marcas ===== -->
+    <section class="secao secao-marcas" id="marcas">
+      <div class="container">
+        <p class="secao-kicker">Marcas exclusivas</p>
+        <h2>As marcas que você já trabalha, com o destaque que elas merecem</h2>
+        <p class="secao-intro">Toca numa marca e eu te levo direto pras peças dela na coleção. Na versão final, cada marca pode ter a foto e a campanha dela aqui.</p>
+        <div class="marcas-grade" id="marcasGrade"></div>
+      </div>
+    </section>
+
+    <!-- ===== Coleção exposta ===== -->
+    <section class="secao" id="colecao">
+      <div class="container">
+        <p class="secao-kicker">A coleção exposta</p>
+        <h2>Escolha as peças e monte seu kit</h2>
+        <p class="secao-intro">Essas peças são <strong>exemplos ilustrativos</strong> que desenhei pra você testar o passeio — na sua loja de verdade, entram as fotos reais das suas peças, com preço e tamanho do seu estoque. Preço, por enquanto, o cliente consulta no WhatsApp.</p>
+
+        <div class="filtros" role="group" aria-label="Filtrar a coleção">
+          <div class="filtros-linha" id="filtrosCategoria"></div>
+          <div class="filtros-linha filtros-marca" id="filtrosMarca"></div>
+        </div>
+
+        <p class="colecao-contagem" id="colecaoContagem" aria-live="polite"></p>
+        <div class="colecao-grade" id="colecaoGrade"></div>
+        <p class="colecao-vazia" id="colecaoVazia" hidden>Nenhuma peça de exemplo nesse filtro. Tenta outra marca ou categoria — na loja real, aqui entra o seu estoque de verdade.</p>
+      </div>
+    </section>
+
+    <!-- ===== Provador virtual ===== -->
+    <section class="secao secao-provador" id="provador">
+      <div class="container provador-grade">
+        <div class="provador-texto">
+          <p class="secao-kicker">Provador virtual</p>
+          <h2>O cliente prova o kit sem sair de casa</h2>
+          <p class="secao-intro">Esse é o recurso do pacote maior que eu te falei: o cliente monta o kit na coleção — uma camisa, uma calça —, envia uma foto de corpo inteiro e recebe a foto dele vestindo as peças, editada por inteligência artificial.</p>
+          <ol class="provador-passos">
+            <li><span>1</span><div><strong>Monte o kit</strong><p>Escolha as peças na coleção e adicione ao kit, com o tamanho.</p></div></li>
+            <li><span>2</span><div><strong>Envie a foto</strong><p>Uma foto de corpo inteiro, de frente, com boa luz.</p></div></li>
+            <li><span>3</span><div><strong>Veja o resultado</strong><p>A foto volta com o kit vestido. Gostou? O pedido vai pro WhatsApp da loja.</p></div></li>
+          </ol>
+          <button class="btn btn-dourado btn-grande" id="abrirProvadorSecao" type="button">Provar o kit com IA</button>
+          <p class="provador-aviso">Nesta demonstração, o resultado é uma composição estilizada pra você ver como a experiência funciona. Na versão completa, a IA edita a foto de verdade — eu te explico os custos e cuidados disso pessoalmente.</p>
+        </div>
+        <div class="provador-espelho" aria-hidden="true">
+          <div class="espelho-arco">
+            <div class="espelho-pecas" id="espelhoPecas"></div>
+            <p class="espelho-legenda">Seu kit, no espelho</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Vitrine viva / novidades (só leitura pro cliente:
+         quem posta é a loja, na área separada dela) ===== -->
+    <section class="secao" id="vitrine">
+      <div class="container">
+        <p class="secao-kicker">Vitrine viva · novidades</p>
+        <h2>As novidades da loja, direto da arara pra você</h2>
+        <p class="secao-intro">Chegou coleção nova, a loja posta aqui: foto, legenda e a novidade aparece na hora, como uma rede social só da D'HOMEM. Você acompanha, curte, comenta — e se gostar de alguma peça, chama a loja no WhatsApp.</p>
+
+        <div class="vitrine-publica">
+          <div class="vitrine-feed" id="vitrineFeed" tabindex="0" aria-label="Novidades da loja"></div>
+          <p class="vitrine-dica">Role dentro do quadro pra ver as postagens. Curta e comente à vontade — fica salvo neste aparelho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sobre / visite ===== -->
+    <section class="secao secao-visite" id="visite">
+      <div class="container visite-grade">
+        <div>
+          <p class="secao-kicker">Sobre a loja</p>
+          <h2>Moda masculina com marcas exclusivas, no coração de Cajazeiras</h2>
+          <p class="secao-intro">Aqui entra o texto da sua loja, do seu jeito: desde quando você atende, como escolhe as peças e o que o cliente encontra quando passa na porta. Eu deixo o espaço pronto e a gente escreve junto.</p>
+          <ul class="visite-lista">
+            <li><strong>Endereço</strong><span>Av. Padre Rolim, 92 — Cajazeiras-PB</span></li>
+            <li><strong>WhatsApp da loja</strong><span><a href="https://wa.me/5583991570851" target="_blank" rel="noopener">Chamar no WhatsApp</a></span></li>
+            <li><strong>Telefone</strong><span><a href="tel:+5583999629107">(83) 99962-9107</a></span></li>
+            <li><strong>Instagram</strong><span><a href="https://instagram.com/dhomemcz" target="_blank" rel="noopener">@dhomemcz</a></span></li>
+            <li><strong>Horário</strong><span>Você me passa os horários e eu coloco aqui, certinho.</span></li>
+          </ul>
+          <div class="visite-acoes">
+            <a class="btn btn-dourado" href="https://wa.me/5583991570851?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20D%27HOMEM%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com a loja</a>
+            <a class="btn btn-vidro" href="https://www.google.com/maps/search/?api=1&amp;query=D%27HOMEM+Av.+Padre+Rolim+92+Cajazeiras+PB" target="_blank" rel="noopener">Como chegar</a>
+          </div>
+        </div>
+        <div class="visite-mapa" aria-hidden="true">
+          <svg viewBox="0 0 420 340" focusable="false">
+            <rect width="420" height="340" fill="#f3eee3"/>
+            <g stroke="#ddd2ba" stroke-width="14" stroke-linecap="round">
+              <line x1="-10" y1="90" x2="430" y2="60"/><line x1="-10" y1="210" x2="430" y2="240"/>
+              <line x1="110" y1="-10" x2="150" y2="350"/><line x1="290" y1="-10" x2="260" y2="350"/>
+            </g>
+            <g stroke="#b08d4f" stroke-width="2.5" stroke-dasharray="8 7" fill="none">
+              <path d="M40 300 C140 250 180 190 212 158"/>
+            </g>
+            <circle cx="212" cy="150" r="34" fill="#b08d4f" opacity=".16"/>
+            <path d="M212 118c-17 0-28 11-28 26 0 20 28 44 28 44s28-24 28-44c0-15-11-26-28-26Z" fill="#b08d4f"/>
+            <circle cx="212" cy="145" r="10" fill="#faf7f1"/>
+            <text x="212" y="222" text-anchor="middle" fill="#14213d" font-family="Georgia,serif" font-size="21">D'HOMEM</text>
+            <text x="212" y="246" text-anchor="middle" fill="#5d6577" font-size="13">Av. Padre Rolim, 92</text>
+          </svg>
+          <p>Mapa ilustrativo do protótipo — na versão final, entra o mapa de verdade.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <div class="container rodape-in">
+      <p class="rodape-marca">D'HOMEM</p>
+      <p>Av. Padre Rolim, 92 — Cajazeiras-PB · <a href="tel:+5583999629107">(83) 99962-9107</a> · <a href="https://instagram.com/dhomemcz" target="_blank" rel="noopener">@dhomemcz</a></p>
+      <p class="rodape-exemplo">Protótipo de apresentação: peças e postagens de exemplo são ilustrativas.</p>
+      <p class="rodape-credito">Página criada por <a href="https://alissonlira.com.br" target="_blank" rel="noopener">Alisson Lira</a></p>
+    </div>
+  </footer>
+
+  <!-- Barra do kit (aparece quando há peças) -->
+  <div class="barra-kit" id="barraKit" hidden>
+    <span id="barraKitTexto"></span>
+    <button class="btn btn-dourado btn-pequeno" id="barraKitAbrir" type="button">Ver meu kit</button>
+  </div>
+
+  <!-- WhatsApp flutuante -->
+  <a class="whats-flutuante" href="https://wa.me/5583991570851?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20D%27HOMEM%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar com a D'HOMEM no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.6L4 29l7.7-2c1.3.7 2.8 1.1 4.3 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3Zm5.9 16.9c-.3.8-1.6 1.5-2.3 1.6-.6.1-1.3.2-4.3-.9-3.6-1.4-5.9-5-6.1-5.2-.2-.3-1.4-1.9-1.4-3.7s.9-2.6 1.2-3c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.8 1 2.5 1.1 2.7.1.2.1.4 0 .7-.1.3-.2.4-.4.7l-.6.7c-.2.2-.4.5-.2.9.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1.2-.3 1-1.2 1.3-1.6.3-.4.5-.3.9-.2.4.1 2.2 1 2.6 1.2.4.2.6.3.7.5.1.2.1.9-.2 1.5Z"/></svg>
+  </a>
+
+  <!-- ===== Gaveta do kit / carrinho ===== -->
+  <div class="veu" id="veu" hidden></div>
+  <aside class="gaveta" id="gavetaKit" role="dialog" aria-modal="true" aria-labelledby="gavetaTitulo" hidden>
+    <div class="gaveta-topo">
+      <div>
+        <h2 id="gavetaTitulo">Seu kit</h2>
+        <p>As peças que você separou na arara.</p>
+      </div>
+      <button class="btn-fechar" id="fecharCarrinho" type="button" aria-label="Fechar o kit">×</button>
+    </div>
+    <div class="gaveta-corpo">
+      <p class="kit-vazio" id="kitVazio">Seu kit está vazio por enquanto. Passeia pela coleção e adiciona uma camisa, uma calça… do seu jeito.</p>
+      <ul class="kit-lista" id="kitLista"></ul>
+    </div>
+    <div class="gaveta-rodape" id="gavetaRodape">
+      <p class="kit-nota">Preço e disponibilidade a loja confirma no WhatsApp — aqui você só monta o kit.</p>
+      <button class="btn btn-dourado btn-grande" id="provarKit" type="button">Provar o kit com IA</button>
+      <a class="btn btn-whats btn-grande" id="enviarPedido" href="https://wa.me/5583991570851" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+      <button class="btn btn-vidro-claro" id="continuarPasseando" type="button">Continuar passeando</button>
+    </div>
+  </aside>
+
+  <!-- ===== Provador virtual (demonstração) ===== -->
+  <div class="modal" id="modalProvador" role="dialog" aria-modal="true" aria-labelledby="provadorTitulo" hidden>
+    <div class="modal-caixa">
+      <button class="btn-fechar modal-fechar" id="fecharProvador" type="button" aria-label="Fechar o provador">×</button>
+
+      <!-- Etapa 1: foto -->
+      <div class="provador-etapa" id="etapaFoto">
+        <p class="secao-kicker">Provador virtual</p>
+        <h2 id="provadorTitulo">Veja o kit em você</h2>
+        <div class="provador-kit-resumo" id="provadorKitResumo"></div>
+        <label class="campo-foto campo-foto-grande">
+          <span>Enviar foto de corpo inteiro</span>
+          <small>De frente, com o corpo todo aparecendo e boa luz — igual foto no espelho da loja.</small>
+          <input type="file" id="provadorFoto" accept="image/*">
+        </label>
+        <img class="provador-previa" id="provadorPrevia" alt="Prévia da sua foto" hidden>
+        <p class="form-erro" id="provadorErro" role="alert" hidden></p>
+        <p class="privacidade"><strong>Sua foto fica no seu aparelho nesta demonstração.</strong> Ela não é enviada pra nenhum servidor. Na versão completa, eu explico antes como a foto é tratada e apagada.</p>
+        <button class="btn btn-dourado btn-grande" id="gerarProvador" type="button" disabled>Provar agora</button>
+      </div>
+
+      <!-- Etapa 2: processamento -->
+      <div class="provador-etapa" id="etapaProcessando" hidden>
+        <p class="secao-kicker">Provador virtual</p>
+        <h2>Preparando seu kit…</h2>
+        <div class="processando-moldura">
+          <img id="processandoFoto" alt="">
+          <div class="processando-varredura" aria-hidden="true"></div>
+        </div>
+        <p class="processando-texto" id="processandoTexto" aria-live="polite">Lendo a sua foto…</p>
+        <div class="processando-barra" aria-hidden="true"><span id="processandoProgresso"></span></div>
+      </div>
+
+      <!-- Etapa 3: resultado -->
+      <div class="provador-etapa" id="etapaResultado" hidden>
+        <p class="secao-kicker">Provador virtual</p>
+        <h2>Seu kit, no espelho</h2>
+        <div class="resultado-cena" id="resultadoCena">
+          <img class="resultado-foto" id="resultadoFoto" alt="Sua foto com o kit montado ao redor">
+          <div class="resultado-pecas" id="resultadoPecas" aria-hidden="true"></div>
+          <span class="resultado-selo">Demonstração do provador</span>
+        </div>
+        <p class="resultado-legenda" id="resultadoLegenda"></p>
+        <p class="provador-aviso">Nesta demonstração, o resultado é uma composição estilizada da sua foto com as peças do kit, pra você ver como a experiência funciona. Na versão completa, a inteligência artificial edita a foto vestindo cada peça em você.</p>
+        <a class="btn btn-whats btn-grande" id="resultadoWhats" href="https://wa.me/5583991570851" target="_blank" rel="noopener">Gostei — enviar esse kit no WhatsApp</a>
+        <div class="resultado-acoes">
+          <button class="btn btn-vidro-claro" id="trocarFoto" type="button">Trocar a foto</button>
+          <button class="btn btn-vidro-claro" id="fecharResultado" type="button">Voltar pra loja</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/produtos.js"></script>
+  <script src="assets/js/carrinho.js"></script>
+  <script src="assets/js/provador.js"></script>
+  <script src="assets/js/vitrine.js"></script>
+</body>
+</html>

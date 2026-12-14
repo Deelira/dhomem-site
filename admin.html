@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>D'HOMEM — Área da loja</title>
+  <!-- Área da loja (admin), separada da página do cliente:
+       endereço direto, sem link na página pública e fora dos
+       buscadores. É aqui que a loja posta na vitrine viva. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23faf7f1'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%2314213d' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>html.adm-conectado body.admin #adminLogin{display:none!important}html.adm-conectado body.admin #adminPainel{display:grid!important}html.adm-conectado body.admin #sairAdmin{display:inline-flex!important}</style>
+  <script>try{if(localStorage.getItem("dhomem-vitrine-logado")==="1"||sessionStorage.getItem("dhomem-vitrine-logado")==="1")document.documentElement.classList.add("adm-conectado")}catch(e){}</script>
+</head>
+<body class="admin">
+
+  <header class="topo">
+    <div class="container topo-in">
+      <span class="marca" aria-label="D'HOMEM">
+        <span class="marca-simbolo" aria-hidden="true">D</span>
+        <span class="marca-texto">D'HOMEM<small>ÁREA DA LOJA</small></span>
+      </span>
+      <div class="topo-acoes">
+        <a class="btn btn-vidro btn-pequeno" href="index.html#vitrine">Ver a página</a>
+        <button class="btn btn-vidro-claro btn-pequeno" id="sairAdmin" type="button" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="secao admin-secao">
+    <div class="container">
+      <p class="secao-kicker">Vitrine viva · área da loja</p>
+      <h2 class="admin-titulo">Poste a novidade que chegou</h2>
+      <p class="secao-intro">Essa é a sua área, separada da página que o cliente vê. Você entra, posta a foto com a legenda e a novidade aparece na vitrine da loja na hora — sem depender de mim pra atualizar.</p>
+
+      <!-- Login da loja -->
+      <aside class="vitrine-painel admin-login" id="adminLogin" aria-label="Entrar na área da loja">
+        <h3>Entrar</h3>
+        <p>Use o usuário e a senha da loja. Na demonstração: <strong>dhomem</strong> / <strong>demo123</strong>.</p>
+        <form id="formLogin" novalidate>
+          <label>Usuário
+            <input type="text" id="loginUsuario" autocomplete="username" placeholder="dhomem">
+          </label>
+          <label>Senha
+            <input type="password" id="loginSenha" autocomplete="current-password" placeholder="demo123">
+          </label>
+          <p class="form-erro" id="loginErro" role="alert" hidden>Usuário ou senha não conferem. Na demonstração é dhomem / demo123.</p>
+          <button class="btn btn-dourado" type="submit">Entrar</button>
+        </form>
+      </aside>
+
+      <!-- Painel: postar + prévia da vitrine -->
+      <div class="vitrine-grid admin-painel" id="adminPainel" hidden>
+        <aside class="vitrine-painel" aria-label="Postar novidade na vitrine">
+          <h3>Postar novidade</h3>
+          <p>Aqui você insere a foto da novidade e escreve a legenda do seu jeito.</p>
+          <form id="formPostar" novalidate>
+            <label class="campo-foto">
+              <span>Foto da peça ou da loja</span>
+              <input type="file" id="postFoto" accept="image/*">
+            </label>
+            <img class="post-previa" id="postPrevia" alt="Prévia da foto escolhida" hidden>
+            <label>Legenda
+              <textarea id="postLegenda" rows="3" maxlength="280" placeholder="Ex.: Chegou a nova coleção. Passa aqui na loja pra conferir de perto."></textarea>
+            </label>
+            <p class="form-erro" id="postErro" role="alert" hidden></p>
+            <button class="btn btn-dourado" type="submit">Publicar na vitrine</button>
+          </form>
+        </aside>
+
+        <div class="vitrine-feed-coluna">
+          <h3 class="admin-previa-titulo">Prévia da vitrine</h3>
+          <p class="admin-previa-nota">É assim que o cliente vê na página. Só aqui você consegue excluir uma postagem sua.</p>
+          <div class="vitrine-feed" id="adminFeed" tabindex="0" aria-label="Prévia das novidades da loja"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape admin-rodape">
+    <div class="container rodape-in">
+      <p class="rodape-marca">D'HOMEM</p>
+      <p>Área da loja · Av. Padre Rolim, 92 — Cajazeiras-PB</p>
+      <p class="rodape-credito">Página criada por <a href="https://alissonlira.com.br" target="_blank" rel="noopener">Alisson Lira</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/produtos.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/novidades.js"></script>
+</body>
+</html>
