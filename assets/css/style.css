@@ -61,12 +61,6 @@ h1, h2, .rodape-marca, .marca-texto { font-family: "Marcellus", Georgia, serif; 
 }
 .topo-in { display: flex; align-items: center; gap: 1.6rem; padding: .85rem 0; }
 .marca { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--marinho); margin-right: auto; }
-.marca-simbolo {
-  font-family: "Marcellus", Georgia, serif; font-size: 1.3rem; line-height: 1;
-  width: 42px; height: 42px; display: grid; place-items: center;
-  border: 1px solid var(--dourado-fino); border-radius: 50%; color: var(--dourado);
-  background: transparent;
-}
 .marca-texto { font-size: 1.42rem; letter-spacing: .18em; line-height: 1.05; }
 .marca-texto small { display: block; font-family: "Manrope", sans-serif; font-size: .56rem; font-weight: 700; letter-spacing: .34em; color: var(--tinta-suave); margin-top: .2rem; }
 .menu { display: flex; gap: 1.7rem; }
@@ -578,8 +572,7 @@ h1, h2, .rodape-marca, .marca-texto { font-family: "Marcellus", Georgia, serif; 
   .container { width: calc(100% - 36px); }
   .marca-texto { font-size: 1.16rem; }
   .marca-texto small { display: none; }
-  .marca-simbolo { width: 38px; height: 38px; font-size: 1.18rem; }
-  .btn-carrinho-rotulo { display: none; }
+    .btn-carrinho-rotulo { display: none; }
   .topo .btn-pequeno { padding: .46rem .85rem; }
   .hero-conteudo { padding-bottom: 13rem; }
   .hero-local { letter-spacing: .24em; font-size: .66rem; }
@@ -634,7 +627,6 @@ body { background: #fff; font-weight: 400; line-height: 1.7; }
 /* topo branco, navegação mínima */
 .topo { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--linha); }
 .topo-in { padding: 1.05rem 0; }
-.marca-simbolo { border-radius: 0; border-color: var(--linha); color: var(--marinho); width: 38px; height: 38px; }
 .marca-texto { letter-spacing: .34em; font-size: 1.28rem; }
 .marca-texto small { letter-spacing: .42em; font-weight: 600; }
 .menu { gap: 2.2rem; }
@@ -812,4 +804,98 @@ body { background: #fff; font-weight: 400; line-height: 1.7; }
   .admin .marca-texto { font-size: 1rem; letter-spacing: .18em; }
   .admin .topo-acoes { gap: .4rem; }
   .admin .topo-acoes .btn { padding: .5rem .65rem; letter-spacing: .12em; white-space: nowrap; }
+}
+
+/* ============================================================
+   Refinamento 3 — loja de verdade (14/12/2026, pedido do
+   Alisson): fotos reais ilustrativas no lugar de todos os
+   desenhos de roupa e só o nome D'HOMEM por escrito, sem
+   símbolo, na mesma linguagem editorial clean.
+   ============================================================ */
+
+/* só o nome, em tipografia elegante espaçada */
+.marca { gap: 0; }
+.marca-texto { font-size: 1.5rem; letter-spacing: .42em; }
+.marca-texto small { letter-spacing: .5em; margin-top: .35rem; }
+.rodape-marca { letter-spacing: .5em; text-indent: .5em; }
+
+/* hero editorial: texto à esquerda, foto da loja à direita */
+.hero { border-bottom: 1px solid var(--linha); }
+.hero-grade {
+  display: grid; grid-template-columns: 1.02fr .98fr;
+  gap: clamp(2.4rem, 6vw, 5.5rem); align-items: center;
+  padding: clamp(3.6rem, 8vw, 6.5rem) 0;
+}
+.hero-conteudo { text-align: left; padding: 0; }
+.hero h1 { margin-inline: 0; max-width: 13ch; }
+.hero-sub { margin-inline: 0; }
+.hero-acoes { justify-content: flex-start; }
+.hero-foto { position: relative; margin: 0; }
+.hero-foto-img { display: block; width: 100%; height: clamp(380px, 52vw, 600px); object-fit: cover; }
+.hero-foto figcaption {
+  margin-top: .9rem; font-size: .72rem; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--tinta-suave);
+}
+
+/* passeio: foto do ambiente ocupando o quadro */
+.ambiente-arte { height: 230px; display: block; overflow: hidden; background: #f6f6f4; }
+.ambiente-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* coleção: foto da peça como herói, grade sem caixas */
+.produto-palco { height: 400px; display: block; background: #f6f6f4; }
+.produto-foto { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.produto:hover .produto-foto { transform: scale(1.03); }
+
+/* provador: fotos do kit dentro do espelho */
+.espelho-pecas { gap: .7rem; width: 100%; }
+.espelho-peca { height: auto; flex: 1 1 0; max-width: 150px; filter: none; }
+.espelho-foto { display: block; width: 100%; height: 300px; object-fit: cover; }
+.espelho-peca:nth-child(2) .espelho-foto { height: 264px; }
+.espelho-peca:nth-child(3) .espelho-foto { height: 232px; }
+
+/* vitrine viva: foto de verdade no post, avatar com foto da arara */
+.post-avatar { overflow: hidden; border-radius: 50%; padding: 0; }
+.post-avatar-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-fotos { display: grid; gap: 2px; background: #fff; }
+.post-fotos-1 { grid-template-columns: 1fr; }
+.post-fotos-2 { grid-template-columns: 1fr 1fr; }
+.post-fotos-3 { grid-template-columns: 1.4fr 1fr 1fr; }
+.post-foto-exemplo { display: block; width: 100%; height: 360px; object-fit: cover; }
+.post-fotos-2 .post-foto-exemplo, .post-fotos-3 .post-foto-exemplo { height: 320px; }
+
+/* visite: foto da loja no lugar do mapa desenhado */
+.visite-foto { position: relative; margin: 0; }
+.visite-foto-img { display: block; width: 100%; height: clamp(320px, 42vw, 480px); object-fit: cover; }
+.visite-foto figcaption { margin-top: .9rem; color: var(--tinta-suave); font-size: .9rem; }
+
+/* kit e resultado do provador: miniatura fotográfica */
+.kit-item-peca { overflow: hidden; padding: 0; }
+.kit-item-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.resultado-peca { padding: .35rem .35rem .5rem; }
+.resultado-foto-peca { display: block; width: 100%; height: 92px; object-fit: cover; margin-bottom: .4rem; }
+
+@media (max-width: 900px) {
+  .hero-grade { grid-template-columns: 1fr; padding-top: 3.2rem; }
+  .hero-foto-img { height: clamp(320px, 78vw, 460px); }
+  .visite-grade { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .marca-texto { font-size: 1.18rem; letter-spacing: .34em; }
+  .produto-palco { height: 380px; }
+  .post-foto-exemplo { height: 320px; }
+  .post-fotos-2 .post-foto-exemplo, .post-fotos-3 .post-foto-exemplo { height: 260px; }
+  .espelho-foto { height: 250px; }
+  .espelho-peca:nth-child(2) .espelho-foto { height: 222px; }
+  .resultado-foto-peca { height: 74px; }
+}
+@media (max-width: 900px) {
+  /* no celular, a foto da loja entra logo depois do título */
+  .hero-grade { display: flex; flex-direction: column; gap: 1.6rem; }
+  .hero-conteudo { display: contents; }
+  .hero-local { order: 1; margin: 0; }
+  .hero h1 { order: 2; margin: 0; }
+  .hero-foto { order: 3; width: 100%; }
+  .hero-sub { order: 4; margin: 0; }
+  .hero-acoes { order: 5; }
+  .hero-nota { order: 6; margin: 0; }
 }

@@ -26,13 +26,13 @@
   var CHAVE_POSTS = "dhomem-vitrine-posts-v1";
   var CHAVE_INTERACOES = "dhomem-vitrine-interacoes-v1";
 
-  /* Postagens de exemplo pra você ver como fica. As artes são
-     desenhos nos tons da loja; na versão final, entram as fotos
-     reais que a loja postar. */
-  function arteExemplo(pecas, fundo) {
-    return '<div class="post-arte" style="background:' + fundo + '">' + pecas.map(function (id) {
+  /* Postagens de exemplo pra você ver como fica. As fotos são
+     ilustrativas, de banco livre; na versão final, entram as
+     fotos reais que a loja postar. */
+  function arteExemplo(pecas) {
+    return '<div class="post-fotos post-fotos-' + Math.min(pecas.length, 3) + '">' + pecas.slice(0, 3).map(function (id) {
       var p = window.DHOMEM.produtoPorId(id);
-      return '<div class="post-arte-peca">' + window.DHOMEM.pecaSVG(p.tipo, p.principal, p.detalhe) + "</div>";
+      return window.DHOMEM.fotoProduto(p, "post-foto-exemplo");
     }).join("") + "</div>";
   }
 
@@ -40,22 +40,22 @@
     {
       id: "exemplo-colecao", exemplo: true, quando: "Exemplo ilustrativo",
       legenda: "Chegou novidade na arara. Passa aqui na loja pra conferir de perto — Av. Padre Rolim, 92.",
-      arte: function () { return arteExemplo(["polo-marinho", "camisa-social-branca", "blazer-preto"], "linear-gradient(180deg, #f7f2e7, #ece1cb)"); }
+      arte: function () { return arteExemplo(["polo-marinho", "camisa-social-branca", "blazer-preto"]); }
     },
     {
       id: "exemplo-fim-de-ano", exemplo: true, quando: "Exemplo ilustrativo",
       legenda: "Seu fim de ano merece um novo estilo. Monta seu kit aqui na página e prova sem sair de casa.",
-      arte: function () { return arteExemplo(["conjunto-ogochi"], "linear-gradient(180deg, #f4ecdc, #e6d9bd)"); }
+      arte: function () { return arteExemplo(["conjunto-ogochi"]); }
     },
     {
       id: "exemplo-marcas", exemplo: true, quando: "Exemplo ilustrativo",
       legenda: "Calvin Klein, Tommy Hilfiger, Oficina, Reserva e Richards: as marcas que você já conhece, num endereço só.",
-      arte: function () { return arteExemplo(["camiseta-preta", "calca-jeans-azul"], "linear-gradient(180deg, #f1ead9, #e2d5b8)"); }
+      arte: function () { return arteExemplo(["camiseta-preta", "calca-jeans-azul"]); }
     },
     {
       id: "exemplo-provador", exemplo: true, quando: "Exemplo ilustrativo",
       legenda: "Novidade chegando: monte o kit, envie sua foto e veja como fica em você, direto daqui.",
-      arte: function () { return arteExemplo(["camisa-linho-areia", "bermuda-sarja"], "linear-gradient(180deg, #f8f3e8, #eadfc6)"); }
+      arte: function () { return arteExemplo(["camisa-linho-areia", "bermuda-sarja"]); }
     }
   ];
 
@@ -92,19 +92,19 @@
 
   function cartaoPost(post) {
     var inter = interacaoDe(post.id).atual;
-    /* Postagem só com legenda (sem foto) ganha uma arte da loja. */
+    /* Postagem só com legenda (sem foto) ganha foto ilustrativa da coleção. */
     var midia = post.foto
       ? '<img class="post-foto" src="' + escapar(post.foto) + '" alt="Foto postada pela loja">'
       : (post.arte
           ? post.arte()
-          : arteExemplo(["camisa-social-branca", "calca-chino-areia"], "linear-gradient(180deg, #f7f2e7, #ece1cb)"));
+          : arteExemplo(["camisa-social-branca", "calca-chino-areia"]));
     var comentarios = inter.comentarios.map(function (c) {
       return '<li><strong>visitante</strong> ' + escapar(c) + "</li>";
     }).join("");
     var id = escapar(post.id);
     return '<article class="post" data-post="' + id + '">' +
       '<header class="post-topo">' +
-        '<span class="post-avatar" aria-hidden="true">D</span>' +
+        '<span class="post-avatar" aria-hidden="true">' + window.DHOMEM.fotoAmbiente("avatar", "post-avatar-foto", "") + "</span>" +
         '<div><strong>dhomemcz</strong><span>' + escapar(post.quando) + "</span></div>" +
         (post.exemplo ? '<span class="selo-exemplo selo-exemplo-claro">Exemplo</span>' : "") +
       "</header>" +

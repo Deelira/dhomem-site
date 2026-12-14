@@ -76,7 +76,7 @@
     lista.innerHTML = kit.map(function (item, indice) {
       var p = window.DHOMEM.produtoPorId(item.id);
       return '<li class="kit-item">' +
-        '<div class="kit-item-peca">' + window.DHOMEM.pecaSVG(p.tipo, p.principal, p.detalhe) + "</div>" +
+        '<div class="kit-item-peca">' + window.DHOMEM.fotoProduto(p, "kit-item-foto") + "</div>" +
         '<div class="kit-item-info">' +
           '<p class="produto-marca">' + p.marca + "</p>" +
           "<h3>" + p.nome + "</h3>" +

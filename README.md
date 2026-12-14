@@ -13,17 +13,21 @@ recebe a foto dele vestindo as peças.
 
 ## O que tem aqui
 
-- **Entrada imersiva (a vitrine):** hero em azul-marinho/preto com dourado,
-  arcos, araras, manequim e feixes de luz desenhados em SVG/CSS, com a frase
-  real da loja: “Seu fim de ano merece um novo estilo.”
+- **Entrada editorial (a vitrine):** branco editorial clean, título grande
+  com a frase real da loja — “Seu fim de ano merece um novo estilo.” — ao
+  lado de foto ilustrativa de loja de moda masculina. Só o nome **D'HOMEM**
+  por escrito, em tipografia elegante espaçada, sem símbolo (topo, rodapé
+  e área da loja).
 - **Passeio pela loja:** vitrine → araras → provador → balcão, em cartões
-  arrastáveis. Na versão final, cada ambiente vira foto real da loja.
+  arrastáveis com fotos ilustrativas. Na versão final, cada ambiente vira
+  foto real da loja.
 - **Marcas:** Calvin Klein, Tommy Hilfiger, Oficina, Reserva, Richards e
   Ogochi. Tocar numa marca filtra a coleção.
 - **Coleção exposta:** 9 peças **de exemplo, claramente ilustrativas**
-  (ilustrações SVG próprias, selo “Exemplo ilustrativo”, sem preço inventado
-  — “consultar no WhatsApp”), com filtro por categoria e marca e escolha de
-  tamanho (P/M/G/GG).
+  (fotos reais de banco de imagens livre — Unsplash/Pexels —, selo “Exemplo
+  ilustrativo”, sem preço inventado — “consultar no WhatsApp”), com filtro
+  por categoria e marca e escolha de tamanho (P/M/G/GG). Nenhuma pessoa das
+  fotos é cliente/modelo da loja e nenhuma peça é do estoque real.
 - **Kit (carrinho) funcional:** adicionar peças, mudar quantidade, remover,
   ver o kit montado (fica salvo no navegador) e **enviar o pedido pronto no
   WhatsApp da loja** (wa.me/5583991570851), com peças e tamanhos na mensagem.
@@ -65,23 +69,23 @@ que o visitante vê. Na D'HOMEM:
   `dhomem-vitrine-logado`), então o que a loja posta aparece na página do
   cliente na hora — neste aparelho, enquanto é demonstração.
 
-Login de demonstração: entregue pessoalmente pelo Alisson ao cliente.
+### Endereço e login de demonstração
 
 - **Endereço do admin:** `admin.html`, ao lado do `index.html`
   (local: `http://localhost:8000/admin.html`; publicado, é o mesmo caminho
   `/admin.html` no domínio da página).
-- **Usuário:** `dhomem`
-- **Senha:** `demo123`
-
-O login está mostrado na própria tela do admin. É só demonstração:
+- **Login de demonstração:** entregue pessoalmente pelo Alisson ao cliente
+  (não fica registrado neste repositório público). É só demonstração:
 postagens, curtidas, comentários e o kit ficam no **navegador do aparelho**
 onde foram feitos (localStorage). Não é login seguro nem compartilhado —
 na versão real, login no servidor, só da loja.
 
 ## Como rodar
 
-É HTML/CSS/JS puro, sem build e sem dependência de foto externa (funciona
-offline; só as fontes do Google são opcionais, com reserva do sistema):
+É HTML/CSS/JS puro, sem build. As fotos ilustrativas vão embutidas em
+`assets/js/fotos.js` (data URI), então a página funciona offline e em
+qualquer hospedagem estática; só as fontes do Google são opcionais, com
+reserva do sistema:
 
 ```bash
 cd dhomem-landing
@@ -97,10 +101,10 @@ fiel ao site publicado.
 
 | Parte | Nesta demonstração | Na versão real |
 | --- | --- | --- |
-| Peças da coleção | Ilustrações SVG de exemplo, sem preço | Fotos reais do estoque, preço, tamanhos, disponibilidade |
-| Ambientes da loja | Desenhos nos tons da identidade | Fotos da vitrine, araras, provador e balcão |
+| Peças da coleção | Fotos ilustrativas de banco livre, sem preço | Fotos reais do estoque, preço, tamanhos, disponibilidade |
+| Ambientes da loja | Fotos ilustrativas de banco livre | Fotos da vitrine, araras, provador e balcão |
 | Provador | Composição estilizada no navegador, selo de demonstração | IA edita a foto vestindo as peças (backend + API de imagem) |
-Login de demonstração: entregue pessoalmente pelo Alisson ao cliente.
+| Vitrine viva | localStorage do aparelho, login demo só no `admin.html` | Login real da loja, API + banco, fotos em storage |
 | Kit/pedido | Mensagem pronta pro WhatsApp | Igual, podendo gravar o pedido num backend antes |
 
 ## O que falta pra produção
@@ -140,14 +144,34 @@ Login de demonstração: entregue pessoalmente pelo Alisson ao cliente.
 index.html                  página pública do cliente (só visualiza)
 admin.html                  área da loja, endereço direto, noindex, sem link na pública
 assets/css/style.css        visual clean editorial (mobile-first), compartilhado
-assets/js/produtos.js       peças de exemplo (SVG), marcas, filtros, coleção
+assets/js/fotos.js          fotos ilustrativas embutidas (data URI, banco livre)
+assets/js/produtos.js       peças de exemplo, marcas, filtros, coleção
 assets/js/carrinho.js       kit: adicionar, quantidade, remover, WhatsApp
 assets/js/provador.js       provador demonstrativo + ponto de troca pra IA real
 assets/js/vitrine.js        vitrine viva pública: só leitura, curtir e comentar
-Login de demonstração: entregue pessoalmente pelo Alisson ao cliente.
+assets/js/admin.js          área da loja: login demo, postar, prévia, excluir
 README.md                   este arquivo
 ```
 
 ## Central de novidades do painel
 
 O sino no topo do `admin.html` mostra as melhorias para o dono do negócio, com selo de não lidas (estado guardado no navegador). Para anunciar uma melhoria nova, adicione um item no topo da lista `novidades` em `assets/js/novidades.js`, com um `id` novo e único, data, título, texto simples e `comoUsar`. O selo acende sozinho para quem ainda não viu.
+
+## Origem das fotos ilustrativas (14/12/2026)
+
+Fotos reais de moda masculina/loja, de bancos de imagens livres (licenças
+gratuitas do Unsplash e do Pexels), recortadas e embutidas em
+`assets/js/fotos.js`. São ilustrações do protótipo — na versão final entram
+as fotos reais da D'HOMEM.
+
+- **Unsplash** (`images.unsplash.com/photo-<id>`): hero
+  `1441984904996-e0b6ba687e04`, visite `1441986300917-64674bd600d8`,
+  arara da vitrine `1489987707025-afc232f7ea0f`, provador
+  `1610652492500-ded49ceeb378`, balcão `1556742049-0cfed4f6a45d`, avatar
+  `1558769132-cb1aea458c5e`, camisa branca `1621072156002-e2fccdc0b176`,
+  camiseta preta `1618354691373-d851c5c3a990`, calça areia
+  `1473966968600-fa801b869a1a`, blazer preto `1617127365659-c47fa864d8bc`,
+  conjunto marinho `1617137968427-85924c800a22`.
+- **Pexels** (`images.pexels.com/photos/<id>/`): cabides das araras `996329`,
+  camisa areia `5176881`, polo marinho `18224913`, jeans dobrados `4210863`,
+  bermuda bege `18277113` (recorte só da bermuda).

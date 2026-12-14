@@ -189,7 +189,7 @@
     document.getElementById("resultadoPecas").innerHTML = itens.slice(0, 4).map(function (item, i) {
       var p = window.DHOMEM.produtoPorId(item.id);
       return '<figure class="resultado-peca resultado-peca-' + (i % 2 === 0 ? "esq" : "dir") + '" style="--ordem:' + i + '">' +
-        window.DHOMEM.pecaSVG(p.tipo, p.principal, p.detalhe) +
+        window.DHOMEM.fotoProduto(p, "resultado-foto-peca") +
         "<figcaption>" + p.nome + "<span>tam. " + item.tamanho + "</span></figcaption></figure>";
     }).join("");
     document.getElementById("resultadoLegenda").textContent =
