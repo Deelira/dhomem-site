@@ -18,18 +18,18 @@
   var CATEGORIAS = ["Camisas", "Polos & camisetas", "Calças & bermudas", "Alfaiataria", "Calçados & acessórios"];
 
   var PRODUTOS = [
-    { id: "polo-richards", fotoId: "polo-marinho", nome: "Polo Richards com friso único", marca: "Richards", categoria: "Polos & camisetas", cor: "Amarelo claro, azul-marinho, branco pérola e bege claro", descricao: "Da coleção de fim de ano do seu Instagram, disponível em 4 cores.", post: "https://www.instagram.com/p/Dgug28HpUom/" },
-    { id: "camisa-oxford-reserva", fotoId: "camisa-social-branca", nome: "Camisa manga longa Oxford", marca: "Reserva", categoria: "Camisas", cor: "Consultar cores na loja", descricao: "A Oxford Reserva que você apresentou no Instagram pra elevar o estilo.", post: "https://www.instagram.com/p/Dfm8bFLIBqY/" },
-    { id: "camisa-manga-curta-ck", fotoId: "camisa-linho-areia", nome: "Camisa manga curta", marca: "Calvin Klein", categoria: "Camisas", cor: "Consultar cores na loja", descricao: "Camisas manga curta Calvin Klein e Ogochi, direto da sua arara.", post: "https://www.instagram.com/p/DexCeL5IOdr/" },
-    { id: "camiseta-basica-ck", fotoId: "camiseta-preta", nome: "Camisa básica premium", marca: "Calvin Klein", categoria: "Polos & camisetas", cor: "Consultar cores na loja", descricao: "Básica premium Calvin Klein, exclusividade que você já anuncia.", post: "https://www.instagram.com/p/DcTSmdSEaAy/" },
-    { id: "calca-ck-reta", fotoId: "calca-chino-areia", nome: "Calça Calvin Klein modelagem reta", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Consultar cores na loja", descricao: "Cintura média e caimento reto, como você mostrou no post oficial.", post: "https://www.instagram.com/p/Ddjse8cFHeP/" },
-    { id: "jeans-social-ck", fotoId: "calca-jeans-azul", nome: "Calça jeans e social", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Consultar cores na loja", descricao: "Jeans e social Calvin Klein pra montar o look completo.", post: "https://www.instagram.com/p/DdXAft3lJQQ/" },
-    { id: "look-ck-completo", fotoId: "blazer-preto", nome: "Look Calvin Klein completo", marca: "Calvin Klein", categoria: "Alfaiataria", cor: "Camisa, calça e tênis", descricao: "A combinação que você publicou: elegância e sofisticação num look só.", post: "https://www.instagram.com/p/DfCad2PEWV_/" },
-    { id: "looks-oficina-ogochi", fotoId: "conjunto-ogochi", nome: "Proposta de look completo", marca: "Oficina", categoria: "Alfaiataria", cor: "Consultar na loja", descricao: "Calvin Klein, Oficina e Ogochi nas propostas que você já apresenta.", post: "https://www.instagram.com/p/DdGzHgkkfum/" },
-    { id: "bermuda-fim-de-ano", fotoId: "conjunto-ogochi", nome: "Novidades de fim de ano", marca: "Richards", categoria: "Calças & bermudas", cor: "Consultar na loja", descricao: "As novidades de fim de ano que unem elegância e autenticidade.", post: "https://www.instagram.com/p/Dgsix78JTaU/" },
-    { id: "bone-ck-ogochi", semFoto: true, nome: "Boné Calvin Klein e Ogochi", marca: "Ogochi", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O acessório pra completar o visual e surpreender no presente.", tamanhos: ["Único"], post: "https://www.instagram.com/p/DgzsEa8JXgm/" },
-    { id: "chinelo-ck-ogochi", semFoto: true, nome: "Chinelo Calvin Klein e Ogochi", marca: "Calvin Klein", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "Numerações do 37/38 ao 43/44, como está no post oficial.", tamanhos: ["37/38", "39/40", "41/42", "43/44"], post: "https://www.instagram.com/p/DgxHPgiJUu1/" },
-    { id: "mocassim-donovan", semFoto: true, nome: "Mocassim Donovan em couro camurça", marca: "Richards", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O Donovan em couro camurça que você apresentou na vitrine oficial.", tamanhos: ["Consultar numeração"], post: "https://www.instagram.com/p/DfhdBSYoH3p/" }
+    { id: "polo-richards", fotoId: "polo-marinho", nome: "Polo Richards com friso único", marca: "Richards", categoria: "Polos & camisetas", cor: "Amarelo claro, azul-marinho, branco pérola e bege claro", descricao: "Da coleção de fim de ano, disponível em 4 cores." },
+    { id: "camisa-oxford-reserva", fotoId: "camisa-social-branca", nome: "Camisa manga longa Oxford", marca: "Reserva", categoria: "Camisas", cor: "Consultar cores na loja", descricao: "A Oxford Reserva pra elevar o estilo." },
+    { id: "camisa-manga-curta-ck", fotoId: "camisa-linho-areia", nome: "Camisa manga curta", marca: "Calvin Klein", categoria: "Camisas", cor: "Consultar cores na loja", descricao: "Camisas manga curta Calvin Klein e Ogochi, direto da sua arara." },
+    { id: "camiseta-basica-ck", fotoId: "camiseta-preta", nome: "Camisa básica premium", marca: "Calvin Klein", categoria: "Polos & camisetas", cor: "Consultar cores na loja", descricao: "Básica premium Calvin Klein, exclusividade que você já anuncia." },
+    { id: "calca-ck-reta", fotoId: "calca-chino-areia", nome: "Calça Calvin Klein modelagem reta", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Consultar cores na loja", descricao: "Cintura média e caimento reto." },
+    { id: "jeans-social-ck", fotoId: "calca-jeans-azul", nome: "Calça jeans e social", marca: "Calvin Klein", categoria: "Calças & bermudas", cor: "Consultar cores na loja", descricao: "Jeans e social Calvin Klein pra montar o look completo." },
+    { id: "look-ck-completo", fotoId: "blazer-preto", nome: "Look Calvin Klein completo", marca: "Calvin Klein", categoria: "Alfaiataria", cor: "Camisa, calça e tênis", descricao: "Elegância e sofisticação num look só." },
+    { id: "looks-oficina-ogochi", fotoId: "conjunto-ogochi", nome: "Proposta de look completo", marca: "Oficina", categoria: "Alfaiataria", cor: "Consultar na loja", descricao: "Calvin Klein, Oficina e Ogochi nas propostas de look completo." },
+    { id: "bermuda-fim-de-ano", fotoId: "conjunto-ogochi", nome: "Novidades de fim de ano", marca: "Richards", categoria: "Calças & bermudas", cor: "Consultar na loja", descricao: "As novidades de fim de ano que unem elegância e autenticidade." },
+    { id: "bone-ck-ogochi", semFoto: true, nome: "Boné Calvin Klein e Ogochi", marca: "Ogochi", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O acessório pra completar o visual e surpreender no presente.", tamanhos: ["Único"] },
+    { id: "chinelo-ck-ogochi", semFoto: true, nome: "Chinelo Calvin Klein e Ogochi", marca: "Calvin Klein", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "Numerações do 37/38 ao 43/44.", tamanhos: ["37/38", "39/40", "41/42", "43/44"] },
+    { id: "mocassim-donovan", semFoto: true, nome: "Mocassim Donovan em couro camurça", marca: "Richards", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O Donovan em couro camurça, clássico da Richards.", tamanhos: ["Consultar numeração"] }
   ];
 
   window.DHOMEM.produtos = PRODUTOS;
@@ -109,9 +109,9 @@
     }).join("");
     return '<article class="produto" data-id="' + p.id + '">' +
       '<div class="produto-palco">' +
-        '<span class="selo-exemplo">Peça real do Instagram</span>' +
+        '<span class="selo-exemplo">Peça real da loja</span>' +
         (p.semFoto
-          ? '<div class="produto-tipografico"><span>// ' + p.marca + '</span><strong>' + p.nome + '</strong><small>Foto oficial no post do @dhomemcz</small></div>'
+          ? '<div class="produto-tipografico"><span>// ' + p.marca + '</span><strong>' + p.nome + '</strong><small>Consultar no WhatsApp</small></div>'
           : window.DHOMEM.fotoProduto(p, "produto-foto")) +
       "</div>" +
       '<div class="produto-info">' +
@@ -121,8 +121,7 @@
         '<p class="produto-desc">' + p.descricao + "</p>" +
         '<p class="produto-preco">Consultar no WhatsApp</p>' +
         '<div class="produto-tamanhos" role="group" aria-label="Tamanho de ' + p.nome + '">' + tamanhos + "</div>" +
-        '<div class="produto-acoes"><a class="btn btn-vidro produto-oficial" href="' + p.post + '" target="_blank" rel="noopener">Ver foto oficial</a>' +
-        '<button class="btn btn-dourado produto-adicionar" type="button" data-adicionar="' + p.id + '">Adicionar ao kit</button></div>' +
+        '<div class="produto-acoes"><button class="btn btn-dourado produto-adicionar" type="button" data-adicionar="' + p.id + '">Adicionar ao kit</button></div>' +
       "</div></article>";
   }
 

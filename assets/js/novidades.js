@@ -19,11 +19,11 @@ const NOVIDADES_CONFIG = {
   "selo": "#e5484d",
   "novidades": [
     {
-      "id": "vitrine-oficial-instagram",
+      "id": "loja-online-pecas-reais",
       "data": "14/12/2026",
-      "titulo": "Vitrine oficial do Instagram na página",
-      "texto": "Trouxe os posts reais e recentes do @dhomemcz pra dentro da página: coleção de fim de ano Richards, bonés, chinelos, Oxford Reserva e mocassim Donovan, incorporados direto do Instagram oficial. A coleção também passou a mostrar essas peças reais, cada uma com botão pra ver a foto oficial no post.",
-      "comoUsar": "abra a seção Vitrine oficial na página e confira; postou no Instagram, a gente atualiza a vitrine daqui."
+      "titulo": "Coleção com as peças reais da loja",
+      "texto": "A coleção da página passou a mostrar as peças reais da D'HOMEM: polo Richards em 4 cores, bonés e chinelos Calvin Klein e Ogochi, Oxford Reserva e mocassim Donovan. A página ficou só como loja online, no padrão de cores original.",
+      "comoUsar": "abra a seção Coleção na página e confira as peças; chegou novidade, poste na vitrine viva por aqui."
     },
     {
       "id": "adm-direto",

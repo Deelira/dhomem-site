@@ -900,73 +900,22 @@ body { background: #fff; font-weight: 400; line-height: 1.7; }
   .hero-nota { order: 6; margin: 0; }
 }
 
-/* ============================================================
-   Refinamento 4 — vitrine oficial do Instagram (14/12/2026):
-   posts reais do @dhomemcz incorporados, coleção com as peças
-   dos posts, botões centralizados e tema escuro elegante.
-   ============================================================ */
-.hero-acoes, .visite-acoes, .insta-acoes { justify-content: center; }
+/* Coleção com as peças reais da loja: botões e filtros centralizados,
+   no padrão de cores original aprovado (branco editorial, azul-marinho
+   e dourado). Sem tema escuro. */
+.hero-acoes, .visite-acoes { justify-content: center; }
 .filtros-linha { justify-content: center; }
 .filtro { margin-right: 0; }
 .produto-info { text-align: center; align-items: center; }
 .produto-tamanhos { justify-content: center; display: flex; flex-wrap: wrap; gap: .45rem; }
-.produto-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; width: 100%; margin-top: .6rem; }
-.produto-acoes .btn { width: 100%; padding-inline: .6rem; }
-.secao-instagram { background: #faf8f3; border-block: 1px solid var(--linha); }
-.secao-instagram .secao-kicker, .secao-instagram h2, .secao-instagram .secao-intro { text-align: center; margin-inline: auto; }
-.insta-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2.6rem 2rem; align-items: start; }
-.insta-cartao { text-align: center; border-top: 1px solid var(--linha); padding-top: 1.6rem; min-width: 0; }
-.insta-marca { font-size: .68rem; font-weight: 800; letter-spacing: .34em; text-transform: uppercase; color: var(--dourado); margin: 0 0 .5rem; }
-.insta-cartao h3 { font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 1.3rem; color: var(--marinho); margin: 0 0 .35rem; }
-.insta-data { font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 1.2rem; }
-.insta-cartao .instagram-media { margin-inline: auto !important; max-width: 100% !important; min-width: 0 !important; }
-.insta-abrir { margin-top: 1rem; }
-.insta-acoes { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 3rem; }
-.insta-acoes .btn-grande { width: auto; }
-@media (max-width: 560px) {
-  .insta-grade { grid-template-columns: 1fr; }
-  .produto-acoes { grid-template-columns: 1fr; }
-  .insta-acoes .btn-grande { width: 100%; }
-  .hero-acoes .btn-grande { width: 100%; }
-}
-
-/* tema escuro conforme o aparelho: marinho profundo + dourado */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --fundo: #0d1526; --fundo-2: #101a30; --cartao: #131e36;
-    --marinho: #f0e9d8; --marinho-suave: #c3cad9;
-    --tinta: #e8e4d8; --tinta-suave: #a7aebe;
-    --dourado: #c9a86a; --dourado-fino: rgba(201,168,106,.55);
-    --linha: rgba(240,233,216,.16);
-  }
-  body { background: var(--fundo); color: var(--tinta); }
-  .faixa-exemplo, .topo, .secao-marcas, .secao-provador, .secao-visite, .rodape { background: var(--fundo); }
-  .topo { background: rgba(13,21,38,.94); }
-  .secao-instagram { background: #0a1120; }
-  .hero { border-bottom-color: var(--linha); }
-  .btn-dourado { background: var(--dourado); color: #101828; }
-  .btn-dourado:hover { background: #d8bc82; }
-  .btn-vidro, .btn-vidro-claro { border-color: rgba(240,233,216,.45); color: var(--marinho); }
-  .btn-vidro:hover, .btn-vidro-claro:hover { border-color: var(--dourado); background: rgba(240,233,216,.06); }
-  .produto-palco, .ambiente-arte, .post-midia, .espelho-arco { background: #16223c; }
-  .produto-adicionar { color: var(--marinho); border-color: rgba(240,233,216,.5); }
-  .produto-adicionar:hover { background: var(--dourado); color: #101828; border-color: var(--dourado); }
-  .marca-cartao:hover { background: #111b31; }
-  .post, .gaveta, .modal-caixa { background: var(--cartao); }
-  .barra-kit { background: rgba(19,30,54,.96); color: var(--tinta); }
-  .selo-exemplo { background: rgba(13,21,38,.9); color: #f0e9d8; }
-  .filtro-ativo { border-bottom-color: var(--dourado); }
-  .carrinho-contagem { background: var(--dourado); color: #101828; }
-}
+.produto-acoes { width: 100%; margin-top: .6rem; }
+.produto-acoes .btn { width: 100%; }
 .menu { gap: 1.25rem; }
 .menu a { white-space: nowrap; font-size: .72rem; }
 .hero-acoes .btn-grande { min-width: min(320px, 100%); }
-.insta-cartao .instagram-media { border: 1px solid var(--linha); background: var(--cartao); padding: 2.2rem 1rem; margin: 0 auto; }
-.insta-cartao .instagram-media a { color: var(--marinho); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; text-decoration: none; border-bottom: 1px solid var(--dourado-fino); }
+@media (max-width: 560px) { .hero-acoes .btn-grande { width: 100%; } }
 .produto-tipografico { height: 100%; display: grid; place-content: center; gap: 1rem; text-align: center; padding: 2rem; background: linear-gradient(160deg, #101828, #1d2f55); color: #f0e9d8; }
 .produto-tipografico span { font-size: .7rem; font-weight: 800; letter-spacing: .36em; text-transform: uppercase; color: var(--dourado); }
 .produto-tipografico strong { font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; }
 .produto-tipografico small { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(240,233,216,.72); }
-
 .botao-carrinho { white-space: nowrap; }

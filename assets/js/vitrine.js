@@ -38,22 +38,22 @@
 
   var POSTS_EXEMPLO = [
     {
-      id: "oficial-richards", quando: "Post oficial · 9 de dezembro",
+      id: "novidade-richards", quando: "Novidade da loja",
       legenda: "// RICHARDS — polo da coleção de fim de ano em 4 cores, marca exclusiva aqui na loja.",
       arte: function () { return arteExemplo(["polo-richards", "camisa-oxford-reserva", "look-ck-completo"]); }
     },
     {
-      id: "oficial-fim-de-ano", quando: "Post oficial · 8 de dezembro",
+      id: "novidade-fim-de-ano", quando: "Novidade da loja",
       legenda: "Seu fim de ano merece um novo estilo: novidades com elegância e autenticidade na arara.",
       arte: function () { return arteExemplo(["looks-oficina-ogochi"]); }
     },
     {
-      id: "oficial-bones", quando: "Post oficial · 11 de dezembro",
+      id: "novidade-bones", quando: "Novidade da loja",
       legenda: "Bonés Calvin Klein e Ogochi: o acessório pra completar o visual e acertar no presente.",
       arte: function () { return arteExemplo(["camiseta-basica-ck", "jeans-social-ck"]); }
     },
     {
-      id: "oficial-chinelos", quando: "Post oficial · 10 de dezembro",
+      id: "novidade-chinelos", quando: "Novidade da loja",
       legenda: "Chinelos Calvin Klein e Ogochi na loja, numerações do 37/38 ao 43/44.",
       arte: function () { return arteExemplo(["camisa-manga-curta-ck", "bermuda-fim-de-ano"]); }
     }

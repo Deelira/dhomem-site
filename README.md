@@ -177,6 +177,6 @@ as fotos reais da D'HOMEM.
   bermuda bege `18277113` (recorte só da bermuda).
 
 
-## Vitrine oficial do Instagram (14/12/2026)
+## Coleção com peças reais (14/12/2026)
 
-Seção "Vitrine oficial · @dhomemcz" com 6 posts reais recentes incorporados pelo embed oficial do Instagram (Richards fim de ano, bonés e chinelos Calvin Klein/Ogochi, novo estilo, Oxford Reserva, mocassim Donovan). A coleção passou a listar as peças reais desses posts, cada uma com botão "Ver foto oficial" para o post; fotos de palco ainda ilustrativas onde indicado e acessórios em palco tipográfico. Botões centralizados, filtros só texto, tema escuro conforme o aparelho. Novidade sinalizada na central de notificações do painel.
+A coleção lista as peças reais da loja (polo Richards em 4 cores, bonés e chinelos Calvin Klein/Ogochi, Oxford Reserva, mocassim Donovan), sem seção de rede social: a página é só a loja online, no padrão de cores original aprovado (branco editorial, azul-marinho e dourado, sem tema escuro). Fotos de palco ainda ilustrativas onde indicado e acessórios em palco tipográfico. Novidade sinalizada na central de notificações do painel.
