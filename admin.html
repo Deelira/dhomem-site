@@ -13,7 +13,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 64'%3E%3Crect width='256' height='64' fill='%23ffffff'/%3E%3Ctext x='128' y='42' font-family='Georgia,serif' font-size='30' letter-spacing='6' fill='%23101828' text-anchor='middle'%3ED'HOMEM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>html.adm-conectado body.admin #adminLogin{display:none!important}html.adm-conectado body.admin #adminPainel{display:grid!important}html.adm-conectado body.admin #sairAdmin{display:inline-flex!important}</style>
+  <style>html.adm-conectado body.admin #adminLogin{display:none!important}html.adm-conectado body.admin #adminPainel{display:block!important}html.adm-conectado body.admin #sairAdmin{display:inline-flex!important}</style>
+  <style>
+  /* Peças e estoque (dashboard + CRUD) — identidade clara da D'HOMEM */
+  .est-secao{margin:0 0 2.6rem}
+  .est-titulo{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .4rem;color:var(--marinho)}
+  .est-nota{color:var(--tinta-suave);margin:0 0 1.2rem;max-width:65ch}
+  .est-dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .est-metrica{background:#fff;border:1px solid var(--linha);border-top:3px solid var(--dourado);padding:1rem;display:grid;gap:.1rem}
+  .est-metrica-alerta{border-top-color:#b3261e;background:#fdf3f2}
+  .est-metrica-valor{font-family:"Marcellus",Georgia,serif;font-size:2rem;line-height:1;color:var(--marinho)}
+  .est-metrica-alerta .est-metrica-valor{color:#b3261e}
+  .est-metrica-rotulo{font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--marinho)}
+  .est-metrica-nota{color:var(--tinta-suave);font-size:.85rem}
+  .est-alertas{margin:1rem 0 0;padding:.8rem 1rem;background:#fdf3f2;border:1px solid rgba(179,38,30,.35);color:#7a1a14}
+  .est-grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.6rem;align-items:start}
+  .est-form{background:#fff;border:1px solid var(--linha);padding:1.4rem;display:grid;gap:.9rem;min-width:0}
+  .est-form h4{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:1.25rem;margin:0;color:var(--marinho)}
+  .est-form label{display:grid;gap:.35rem;font-weight:700;font-size:.9rem;color:var(--marinho);min-width:0}
+  .est-form input,.est-form select,.est-ferramentas input,.est-ferramentas select{width:100%;min-width:0;border:1px solid var(--linha);background:#fafafa;color:var(--tinta);padding:.65rem .8rem;font:inherit;font-size:.95rem;border-radius:0}
+  .est-form input:focus,.est-form select:focus,.est-ferramentas input:focus,.est-ferramentas select:focus{outline:2px solid var(--dourado-fino);outline-offset:1px}
+  .est-dupla{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .est-previa{width:100%;max-height:220px;object-fit:cover}
+  .est-erro{color:#9c2b2b;font-weight:700;margin:0}
+  .est-form-acoes{display:flex;gap:.6rem;flex-wrap:wrap}
+  .est-btn-principal{background:var(--marinho);color:#fff;border:0;padding:.8rem 1.4rem;font:inherit;font-weight:800;cursor:pointer}
+  .est-btn-principal:hover{background:#000}
+  .est-btn-secundario{background:transparent;color:var(--marinho);border:1px solid var(--linha);padding:.8rem 1.2rem;font:inherit;font-weight:700;cursor:pointer}
+  .est-lista-coluna{min-width:0}
+  .est-ferramentas{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:.6rem}
+  .est-contagem{color:var(--tinta-suave);font-size:.9rem;margin:.7rem 0}
+  .est-lista{display:grid;gap:.7rem}
+  .est-vazia{color:var(--tinta-suave);background:#fff;border:1px dashed var(--linha);padding:1.2rem;margin:0}
+  .est-item{display:flex;gap:1rem;align-items:center;background:#fff;border:1px solid var(--linha);padding:.8rem;min-width:0}
+  .est-item-oculto{opacity:.55}
+  .est-thumb{width:58px;height:72px;object-fit:cover;flex:0 0 58px;background:var(--fundo-2)}
+  .est-thumb-vazia{display:flex;align-items:center;justify-content:center;font-family:"Marcellus",Georgia,serif;font-size:1.4rem;color:var(--dourado)}
+  .est-item-info{flex:1;min-width:0;display:grid;gap:.15rem}
+  .est-item-info strong{color:var(--marinho);overflow-wrap:anywhere}
+  .est-item-meta{color:var(--tinta-suave);font-size:.88rem}
+  .est-selos{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.25rem}
+  .est-selo{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:.18rem .55rem;border:1px solid var(--linha);color:var(--marinho-suave)}
+  .est-selo-ativo{border-color:rgba(29,158,80,.5);color:#146c37}
+  .est-selo-esgotado,.est-selo-baixo{border-color:rgba(179,38,30,.5);color:#b3261e;background:#fdf3f2}
+  .est-item-acoes{display:flex;flex-direction:column;gap:.45rem;align-items:stretch}
+  .est-stepper{display:inline-flex;align-items:center;gap:.15rem;border:1px solid var(--linha)}
+  .est-stepper button{width:30px;height:32px;border:0;background:#fafafa;font:inherit;font-size:1.05rem;cursor:pointer;color:var(--marinho)}
+  .est-stepper span{min-width:28px;text-align:center;font-weight:800;color:var(--marinho)}
+  .est-btn-mini{background:transparent;border:1px solid var(--linha);color:var(--marinho);font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .7rem;cursor:pointer}
+  .est-btn-excluir{color:#b3261e}
+  .est-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:.8rem 1.3rem;font-weight:700;z-index:95;transition:.3s;opacity:0;max-width:92vw;text-align:center}
+  .est-toast.show{transform:translateX(-50%);opacity:1}
+  @media(max-width:900px){.est-grade{grid-template-columns:1fr}.est-dashboard{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.est-dupla,.est-ferramentas{grid-template-columns:1fr}.est-item{flex-wrap:wrap}.est-item-acoes{flex-direction:row;flex-wrap:wrap;width:100%}}
+  </style>
+
   <script>try{if(localStorage.getItem("dhomem-vitrine-logado")==="1"||sessionStorage.getItem("dhomem-vitrine-logado")==="1")document.documentElement.classList.add("adm-conectado")}catch(e){}</script>
 </head>
 <body class="admin">
@@ -33,27 +87,104 @@
   <main class="secao admin-secao">
     <div class="container">
       <p class="secao-kicker">Vitrine viva · área da loja</p>
-      <h2 class="admin-titulo">Poste a novidade que chegou</h2>
-      <p class="secao-intro">Essa é a sua área, separada da página que o cliente vê. Você entra, posta a foto com a legenda e a novidade aparece na vitrine da loja na hora — sem depender de mim pra atualizar.</p>
+      <h2 class="admin-titulo">Sua loja, organizada por você</h2>
+      <p class="secao-intro">Essa é a sua área, separada da página que o cliente vê. Aqui você acompanha o resumo da loja, cadastra as peças com estoque e posta as novidades na vitrine — sem depender de mim pra atualizar.</p>
 
       <!-- Login da loja -->
       <aside class="vitrine-painel admin-login" id="adminLogin" aria-label="Entrar na área da loja">
         <h3>Entrar</h3>
-        <p>Use o usuário e a senha da loja. Na demonstração: <strong>dhomem</strong> / <strong>demo123</strong>.</p>
+        <p>Use o usuário e a senha da loja que eu te passei pessoalmente.</p>
         <form id="formLogin" novalidate>
           <label>Usuário
-            <input type="text" id="loginUsuario" autocomplete="username" placeholder="dhomem">
+            <input type="text" id="loginUsuario" autocomplete="username" placeholder="Usuário da loja">
           </label>
           <label>Senha
-            <input type="password" id="loginSenha" autocomplete="current-password" placeholder="demo123">
+            <input type="password" id="loginSenha" autocomplete="current-password" placeholder="Sua senha">
           </label>
-          <p class="form-erro" id="loginErro" role="alert" hidden>Usuário ou senha não conferem. Na demonstração é dhomem / demo123.</p>
+          <p class="form-erro" id="loginErro" role="alert" hidden>Usuário ou senha não conferem. Confira e tente de novo.</p>
           <button class="btn btn-dourado" type="submit">Entrar</button>
         </form>
       </aside>
 
-      <!-- Painel: postar + prévia da vitrine -->
-      <div class="vitrine-grid admin-painel" id="adminPainel" hidden>
+      <!-- Painel: resumo + peças/estoque + postar + prévia da vitrine -->
+      <div id="adminPainel" hidden>
+        <!-- Resumo da loja (dashboard) -->
+        <section class="est-secao" aria-label="Resumo da loja">
+          <h3 class="est-titulo">Resumo da loja</h3>
+          <div class="est-dashboard" id="estDashboard"></div>
+          <p class="est-alertas" id="estAlertas" role="alert" hidden></p>
+        </section>
+
+        <!-- Peças e estoque: cadastro completo -->
+        <section class="est-secao" aria-label="Peças e estoque">
+          <h3 class="est-titulo">Peças e estoque</h3>
+          <p class="est-nota">Cadastre, edite e controle o estoque das peças. Peça ativa aparece na coleção da página; oculta sai da página; esgotada aparece sem botão de compra. Preço e estoque são opcionais — preencha só o que já souber.</p>
+          <div class="est-grade">
+            <form id="estForm" class="est-form" novalidate>
+              <h4 id="estFormTitulo">Cadastrar peça nova</h4>
+              <label>Nome da peça
+                <input type="text" id="estNome" placeholder="Ex.: Camisa manga curta" maxlength="90">
+              </label>
+              <div class="est-dupla">
+                <label>Categoria
+                  <input type="text" id="estCategoria" list="estCategorias" placeholder="Ex.: Camisas" maxlength="50">
+                  <datalist id="estCategorias"></datalist>
+                </label>
+                <label>Marca (opcional)
+                  <input type="text" id="estMarca" placeholder="Ex.: Reserva" maxlength="50">
+                </label>
+              </div>
+              <div class="est-dupla">
+                <label>Tamanhos (separados por vírgula)
+                  <input type="text" id="estTamanhos" placeholder="P, M, G, GG" maxlength="80">
+                </label>
+                <label>Estoque (unidades)
+                  <input type="number" id="estEstoque" min="0" step="1" inputmode="numeric" placeholder="Deixe em branco se não souber">
+                </label>
+              </div>
+              <div class="est-dupla">
+                <label>Preço (opcional)
+                  <input type="text" id="estPreco" inputmode="decimal" placeholder="Ex.: 129,90">
+                </label>
+                <label>Status
+                  <select id="estStatus">
+                    <option value="ativo">Ativa (aparece na página)</option>
+                    <option value="esgotado">Esgotada</option>
+                    <option value="oculto">Oculta (fora da página)</option>
+                  </select>
+                </label>
+              </div>
+              <label>Foto da peça (upload)
+                <input type="file" id="estFoto" accept="image/*">
+              </label>
+              <label>…ou endereço da foto (URL)
+                <input type="url" id="estFotoUrl" placeholder="https://…">
+              </label>
+              <img class="est-previa" id="estPrevia" alt="Prévia da foto da peça" hidden>
+              <p class="est-erro" id="estErro" role="alert" hidden></p>
+              <div class="est-form-acoes">
+                <button class="est-btn-principal" type="submit" id="estSalvar">Cadastrar peça</button>
+                <button class="est-btn-secundario" type="button" id="estCancelar" hidden>Cancelar edição</button>
+              </div>
+            </form>
+            <div class="est-lista-coluna">
+              <div class="est-ferramentas">
+                <input type="search" id="estBusca" placeholder="Buscar peça, categoria ou marca…" aria-label="Buscar peça">
+                <select id="estFiltroCategoria" aria-label="Filtrar por categoria"></select>
+                <select id="estFiltroStatus" aria-label="Filtrar por status">
+                  <option value="">Todos os status</option>
+                  <option value="ativo">Ativas</option>
+                  <option value="esgotado">Esgotadas</option>
+                  <option value="oculto">Ocultas</option>
+                </select>
+              </div>
+              <p class="est-contagem" id="estContagem"></p>
+              <div class="est-lista" id="estLista"></div>
+            </div>
+          </div>
+        </section>
+        <h3 class="est-titulo">Vitrine viva</h3>
+        <div class="vitrine-grid admin-painel">
         <aside class="vitrine-painel" aria-label="Postar novidade na vitrine">
           <h3>Postar novidade</h3>
           <p>Aqui você insere a foto da novidade e escreve a legenda do seu jeito.</p>
@@ -76,6 +207,7 @@
           <p class="admin-previa-nota">É assim que o cliente vê na página. Só aqui você consegue excluir uma postagem sua.</p>
           <div class="vitrine-feed" id="adminFeed" tabindex="0" aria-label="Prévia das novidades da loja"></div>
         </div>
+        </div>
       </div>
     </div>
   </main>
@@ -93,6 +225,31 @@
   <script src="assets/js/fotos.js"></script>
   <script src="assets/js/produtos.js"></script>
   <script src="assets/js/admin.js"></script>
+  <script>
+  window.ESTOQUE_CONFIG = {
+    chave: "dhomem-pecas-v1",
+    chavePosts: "dhomem-vitrine-posts-v1",
+    postsModo: "soma-exemplos",
+    postsExemplo: 4,
+    categorias: ["Camisas", "Polos & camisetas", "Calças & bermudas", "Alfaiataria", "Calçados & acessórios"],
+    fotoDePeca: function (p) { return (window.DHOMEM && window.DHOMEM.fotos && window.DHOMEM.fotos[p.fotoId]) || ""; },
+    seed: [
+      { id: "polo-richards", fotoId: "polo-marinho", nome: "Polo Richards com friso único", marca: "Richards", categoria: "Polos & camisetas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "camisa-oxford-reserva", fotoId: "camisa-social-branca", nome: "Camisa manga longa Oxford", marca: "Reserva", categoria: "Camisas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "camisa-manga-curta-ck", fotoId: "camisa-linho-areia", nome: "Camisa manga curta", marca: "Calvin Klein", categoria: "Camisas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "camiseta-basica-ck", fotoId: "camiseta-preta", nome: "Camisa básica premium", marca: "Calvin Klein", categoria: "Polos & camisetas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "calca-ck-reta", fotoId: "calca-chino-areia", nome: "Calça Calvin Klein modelagem reta", marca: "Calvin Klein", categoria: "Calças & bermudas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "jeans-social-ck", fotoId: "calca-jeans-azul", nome: "Calça jeans e social", marca: "Calvin Klein", categoria: "Calças & bermudas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "look-ck-completo", fotoId: "blazer-preto", nome: "Look Calvin Klein completo", marca: "Calvin Klein", categoria: "Alfaiataria", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "looks-oficina-ogochi", fotoId: "conjunto-ogochi", nome: "Proposta de look completo", marca: "Oficina", categoria: "Alfaiataria", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "bermuda-fim-de-ano", fotoId: "conjunto-ogochi", nome: "Novidades de fim de ano", marca: "Richards", categoria: "Calças & bermudas", tamanhos: ["P", "M", "G", "GG"], daColecao: true },
+      { id: "bone-ck-ogochi", nome: "Boné Calvin Klein e Ogochi", marca: "Ogochi", categoria: "Calçados & acessórios", tamanhos: ["Único"], daColecao: true },
+      { id: "chinelo-ck-ogochi", nome: "Chinelo Calvin Klein e Ogochi", marca: "Calvin Klein", categoria: "Calçados & acessórios", tamanhos: ["37/38", "39/40", "41/42", "43/44"], daColecao: true },
+      { id: "mocassim-donovan", nome: "Mocassim Donovan em couro camurça", marca: "Richards", categoria: "Calçados & acessórios", tamanhos: ["Consultar numeração"], daColecao: true }
+    ]
+  };
+  </script>
+  <script src="assets/js/estoque.js"></script>
   <script src="assets/js/novidades.js"></script>
 </body>
 </html>

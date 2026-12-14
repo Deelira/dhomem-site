@@ -62,8 +62,17 @@ que o visitante vê. Na D'HOMEM:
   nem mesmo se a sessão da loja estiver ativa naquele aparelho.
 - **Área da loja (`admin.html`):** endereço direto, **sem link na página
   pública** e com `<meta name="robots" content="noindex, nofollow">`. É lá
-  que a loja entra, posta foto + legenda na vitrine (com redução da imagem
-  no navegador), vê a prévia do feed e exclui as próprias postagens.
+  que a loja entra e encontra o **resumo da loja** (dashboard: peças
+  cadastradas/ativas, estoque total, alertas de estoque baixo/esgotado e
+  postagens na vitrine), o **cadastro de peças e estoque** (CRUD com busca
+  e filtros por categoria/status, tamanhos, estoque com alerta em 2 ou
+  menos, preço opcional sem inventar valor das peças reais, status
+  ativa/esgotada/oculta e foto por upload ou URL — padrão adaptado do
+  painel da SL Presents), além de postar foto + legenda na vitrine (com
+  redução da imagem no navegador), ver a prévia do feed e excluir as
+  próprias postagens. Peças cadastradas/alteradas no painel refletem na
+  coleção pública neste aparelho (localStorage `dhomem-pecas-v1`): ativa
+  aparece, oculta sai, esgotada fica sem botão de compra.
   Reaproveita o mesmo CSS e as mesmas chaves de localStorage da pública
   (`dhomem-vitrine-posts-v1`, `dhomem-vitrine-interacoes-v1`,
   `dhomem-vitrine-logado`), então o que a loja posta aparece na página do
@@ -150,6 +159,7 @@ assets/js/carrinho.js       kit: adicionar, quantidade, remover, WhatsApp
 assets/js/provador.js       provador demonstrativo + ponto de troca pra IA real
 assets/js/vitrine.js        vitrine viva pública: só leitura, curtir e comentar
 assets/js/admin.js          área da loja: login demo, postar, prévia, excluir
+assets/js/estoque.js        resumo (dashboard) + cadastro de peças/estoque do admin
 README.md                   este arquivo
 ```
 

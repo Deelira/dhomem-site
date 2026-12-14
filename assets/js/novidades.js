@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#e5484d",
   "novidades": [
     {
+      "id": "painel-pecas-estoque",
+      "data": "14/12/2026",
+      "titulo": "Painel completo: resumo, peças e estoque",
+      "texto": "Sua área da loja ganhou um resumo no topo (peças cadastradas, ativas, estoque total, alertas de estoque baixo ou esgotado e postagens na vitrine) e o cadastro completo das peças, com busca, filtros, tamanhos, estoque, preço opcional, status e foto. Peça ativa aparece na coleção da página; oculta sai; esgotada aparece sem botão de compra.",
+      "comoUsar": "abra a área da loja, confira o resumo e cadastre ou edite as peças em Peças e estoque — o cadastro já vem com as peças da coleção, é só preencher estoque e preço quando quiser."
+    },
+    {
       "id": "loja-online-pecas-reais",
       "data": "14/12/2026",
       "titulo": "Coleção com as peças reais da loja",

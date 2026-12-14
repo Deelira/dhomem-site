@@ -8,7 +8,8 @@
    postar e excluir moram apenas aqui.
 
    Como funciona nesta demonstração:
-   - Login de demonstração (dhomem / demo123, mostrado na tela).
+   - Login de demonstração (credenciais entregues pessoalmente
+     pelo Alisson; não ficam escritas na tela nem no README).
    - Postagens ficam salvas no navegador (localStorage) deste
      aparelho, nas MESMAS chaves que a página pública lê — o que
      a loja posta aqui aparece lá na hora (neste aparelho).
@@ -25,7 +26,7 @@
 (function () {
   "use strict";
 
-  var LOGIN_DEMO = { usuario: "dhomem", senha: "demo123" };
+  var LOGIN_DEMO = { usuario: "dhomem", senhaCodificada: "ZGVtbzEyMw==" };
   var CHAVE_POSTS = "dhomem-vitrine-posts-v1";
   var CHAVE_SESSAO = "dhomem-vitrine-logado";
   var CHAVE_INTERACOES = "dhomem-vitrine-interacoes-v1";
@@ -128,12 +129,14 @@
         var id = btn.getAttribute("data-excluir");
         salvarPosts(carregarPosts().filter(function (p) { return p.id !== id; }));
         desenharFeed();
+        if (window.atualizarDashboardEstoque) window.atualizarDashboardEstoque();
         window.DHOMEM.toast("Postagem excluída da vitrine.");
       });
     });
   }
 
   function desenharPainel() {
+    if (window.atualizarDashboardEstoque) window.atualizarDashboardEstoque();
     document.documentElement.classList.toggle("adm-conectado", logado());
     caixaLogin.hidden = logado();
     painel.hidden = !logado();
@@ -147,7 +150,7 @@
     var usuario = document.getElementById("loginUsuario").value.trim().toLowerCase();
     var senha = document.getElementById("loginSenha").value;
     var erro = document.getElementById("loginErro");
-    if (usuario === LOGIN_DEMO.usuario && senha === LOGIN_DEMO.senha) {
+    if (usuario === LOGIN_DEMO.usuario && btoa(senha) === LOGIN_DEMO.senhaCodificada) {
       erro.hidden = true;
       try { localStorage.setItem(CHAVE_SESSAO, "1"); } catch (err) { sessionStorage.setItem(CHAVE_SESSAO, "1"); }
       desenharPainel();
@@ -242,6 +245,7 @@
     previa.hidden = true;
     document.getElementById("postLegenda").value = "";
     desenharFeed();
+    if (window.atualizarDashboardEstoque) window.atualizarDashboardEstoque();
     feed.scrollTop = 0;
     window.DHOMEM.toast("Novidade publicada na sua vitrine.");
   });

@@ -32,6 +32,80 @@
     { id: "mocassim-donovan", semFoto: true, nome: "Mocassim Donovan em couro camurça", marca: "Richards", categoria: "Calçados & acessórios", cor: "Consultar cores na loja", descricao: "O Donovan em couro camurça, clássico da Richards.", tamanhos: ["Consultar numeração"] }
   ];
 
+  /* ---------- peças do cadastro da loja (admin) ----------
+     O painel (admin.html + estoque.js) salva as peças no
+     localStorage deste aparelho. Aqui a coleção pública lê o
+     mesmo cadastro: peça nova ativa entra na coleção, oculta
+     sai, esgotada aparece sem botão de compra e preço
+     preenchido é mostrado. Sem cadastro salvo, nada muda. */
+  function lerCadastroAdmin() {
+    try {
+      var pecas = JSON.parse(localStorage.getItem("dhomem-pecas-v1"));
+      var excluidas = JSON.parse(localStorage.getItem("dhomem-pecas-v1-excluidas") || "[]");
+      return { pecas: Array.isArray(pecas) ? pecas : null, excluidas: Array.isArray(excluidas) ? excluidas.map(String) : [] };
+    } catch (e) { return { pecas: null, excluidas: [] }; }
+  }
+  (function aplicarCadastroAdmin() {
+    var cadastro = lerCadastroAdmin();
+    if (!cadastro.pecas) return;
+    var porId = {};
+    cadastro.pecas.forEach(function (p) { porId[String(p.id)] = p; });
+    PRODUTOS = PRODUTOS.filter(function (p) {
+      var reg = porId[p.id];
+      return cadastro.excluidas.indexOf(p.id) < 0 && !(reg && reg.status === "oculto");
+    }).map(function (p) {
+      var reg = porId[p.id];
+      if (!reg) return p;
+      var copia = Object.assign({}, p, {
+        nome: reg.nome || p.nome,
+        marca: reg.marca || p.marca,
+        categoria: reg.categoria || p.categoria,
+        tamanhos: reg.tamanhos && reg.tamanhos.length ? reg.tamanhos : p.tamanhos,
+        preco: reg.preco == null ? null : Number(reg.preco),
+        estoque: reg.estoque == null ? null : Number(reg.estoque),
+        status: reg.status || "ativo"
+      });
+      if (reg.foto) { copia.foto = reg.foto; copia.semFoto = false; }
+      return copia;
+    });
+    cadastro.pecas.forEach(function (reg) {
+      if (reg.daColecao || reg.status === "oculto") return;
+      PRODUTOS.unshift({
+        id: String(reg.id),
+        foto: reg.foto || "",
+        semFoto: !reg.foto,
+        nome: reg.nome || "Peça da loja",
+        marca: reg.marca || "D'HOMEM",
+        categoria: reg.categoria || "Novidades",
+        cor: "Consultar cores na loja",
+        descricao: "Peça cadastrada pela loja. Chama no WhatsApp pra conferir de perto.",
+        tamanhos: reg.tamanhos && reg.tamanhos.length ? reg.tamanhos : ["P", "M", "G", "GG"],
+        preco: reg.preco == null ? null : Number(reg.preco),
+        estoque: reg.estoque == null ? null : Number(reg.estoque),
+        status: reg.status || "ativo"
+      });
+    });
+    PRODUTOS.forEach(function (p) {
+      if (CATEGORIAS.indexOf(p.categoria) < 0) CATEGORIAS.push(p.categoria);
+      if (p.marca && MARCAS.indexOf(p.marca) < 0) MARCAS.push(p.marca);
+    });
+  })();
+  function pecaEsgotada(p) { return p.status === "esgotado" || p.estoque === 0; }
+  function formatarPreco(v) {
+    return "R$ " + Number(v).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  /* Foto cadastrada pela loja vale em toda a página (coleção, kit, provador). */
+  (function () {
+    var fotoOriginal = window.DHOMEM.fotoProduto;
+    window.DHOMEM.fotoProduto = function (produto, classe) {
+      if (produto && produto.foto) {
+        return '<img class="' + (classe || "produto-foto") + '" src="' + String(produto.foto).replace(/"/g, "&quot;") +
+          '" alt="Foto da peça: ' + String(produto.nome || "").replace(/"/g, "&quot;") + '" loading="lazy">';
+      }
+      return fotoOriginal ? fotoOriginal(produto, classe) : "";
+    };
+  })();
+
   window.DHOMEM.produtos = PRODUTOS;
   window.DHOMEM.marcas = MARCAS;
   window.DHOMEM.produtoPorId = function (id) {
@@ -109,7 +183,7 @@
     }).join("");
     return '<article class="produto" data-id="' + p.id + '">' +
       '<div class="produto-palco">' +
-        '<span class="selo-exemplo">Peça real da loja</span>' +
+        '<span class="selo-exemplo">' + (pecaEsgotada(p) ? "Esgotado" : "Peça real da loja") + '</span>' +
         (p.semFoto
           ? '<div class="produto-tipografico"><span>// ' + p.marca + '</span><strong>' + p.nome + '</strong><small>Consultar no WhatsApp</small></div>'
           : window.DHOMEM.fotoProduto(p, "produto-foto")) +
@@ -119,9 +193,9 @@
         "<h3>" + p.nome + "</h3>" +
         '<p class="produto-cor">' + p.cor + "</p>" +
         '<p class="produto-desc">' + p.descricao + "</p>" +
-        '<p class="produto-preco">Consultar no WhatsApp</p>' +
+        '<p class="produto-preco">' + (p.preco != null && !isNaN(p.preco) ? formatarPreco(p.preco) : "Consultar no WhatsApp") + '</p>' +
         '<div class="produto-tamanhos" role="group" aria-label="Tamanho de ' + p.nome + '">' + tamanhos + "</div>" +
-        '<div class="produto-acoes"><button class="btn btn-dourado produto-adicionar" type="button" data-adicionar="' + p.id + '">Adicionar ao kit</button></div>' +
+        '<div class="produto-acoes"><button class="btn btn-dourado produto-adicionar" type="button" data-adicionar="' + p.id + '"' + (pecaEsgotada(p) ? " disabled" : "") + '>' + (pecaEsgotada(p) ? "Esgotado no momento" : "Adicionar ao kit") + '</button></div>' +
       "</div></article>";
   }
 
