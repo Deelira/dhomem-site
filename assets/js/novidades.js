@@ -18,6 +18,7 @@ const NOVIDADES_CONFIG = {
   "textoDestaque": "#ffffff",
   "selo": "#e5484d",
   "novidades": [
+    {"id": "loja-completa-15-12-2026", "data": "15/12/2026", "titulo": "Loja completa: cupom, favoritos e sacola que se recupera", "texto": "A página da D'HOMEM ganhou os recursos das grandes lojas virtuais, sem mensalidade: cupom de primeira compra DHOMEM10 (10% de desconto, aplicado na sacola e já escrito na mensagem do WhatsApp), \"complete o look\" com sugestões dentro da sacola, sacola salva no aparelho da cliente com botão pra continuar ou lembrar no WhatsApp, busca rápida de peças, filtro por tamanho, favoritos com coração, ordenação e selos de troca fácil e entrega.", "comoUsar": "Na coleção da página, teste a busca, o coração de favoritos e a ordenação. Monte a sacola e aplique o cupom DHOMEM10. Pra trocar o código, o desconto ou os textos de troca e entrega, abra aqui o painel em \"Cupom, troca e entrega\" e salve."},
     {
       "id": "painel-pecas-estoque",
       "data": "14/12/2026",

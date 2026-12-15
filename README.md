@@ -190,3 +190,8 @@ as fotos reais da D'HOMEM.
 ## Coleção com peças reais (14/12/2026)
 
 A coleção lista as peças reais da loja (polo Richards em 4 cores, bonés e chinelos Calvin Klein/Ogochi, Oxford Reserva, mocassim Donovan), sem seção de rede social: a página é só a loja online, no padrão de cores original aprovado (branco editorial, azul-marinho e dourado, sem tema escuro). Fotos de palco ainda ilustrativas onde indicado e acessórios em palco tipográfico. Novidade sinalizada na central de notificações do painel.
+
+
+## Loja completa (15/12/2026)
+Recursos espelhando Nuvemshop/Shopify, sem mensalidade, em `assets/js/loja-plus.js` (identidade intacta):
+cupom de primeira compra `DHOMEM10` (10%, código/desconto editáveis no painel em "Cupom, troca e entrega"; desconto calculado na sacola quando há preço, senão registrado e escrito na mensagem do WhatsApp), "complete o look" na sacola, recuperação de sacola salva no aparelho (continuar/lembrete WhatsApp), busca rápida, filtro por tamanho (além do de categoria já existente), favoritos, ordenação e selos de troca fácil/entrega editáveis no painel. Configuração e favoritos ficam no navegador do aparelho (demonstração).
